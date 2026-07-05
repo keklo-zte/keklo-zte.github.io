@@ -60,6 +60,22 @@
   </style>
 </head>
 <body>
+  <div class="lang-switch">
+  <img src="hu.png" alt="HU" onclick="setLang('hu')">
+  <img src="en.png" alt="EN" onclick="setLang('en')">
+</div>
+
+<script>
+function setLang(lang) {
+  document.querySelectorAll('.hu').forEach(el => {
+    el.style.display = (lang === 'hu') ? '' : 'none';
+  });
+
+  document.querySelectorAll('.en').forEach(el => {
+    el.style.display = (lang === 'en') ? '' : 'none';
+  });
+}
+</script>
 
 <div class="hero">
   <div class="logo-wrap">

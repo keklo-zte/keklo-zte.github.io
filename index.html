@@ -24,9 +24,9 @@
     .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 6vw, 4rem); color: white; line-height: 1.1; margin-bottom: 12px; letter-spacing: -0.5px; }
     .hero .tagline { font-size: clamp(0.9rem, 2.5vw, 1.15rem); color: var(--vilagos); font-style: italic; margin-bottom: 48px; max-width: 500px; font-family: 'Playfair Display', serif; font-weight: 400; }
     .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
-    .btn-primary { padding: 14px 32px; background: white; color: var(--sotet); border: none; border-radius: 50px; font-size: 1rem; font-weight: 500; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 4px 20px rgba(0,0,0,0.2); display: inline-block; }
+    .btn-primary { padding: 14px 32px; background: white; color: var(--sotet); border: none; border-radius: 50px; font-size: 1rem; font-weight: 500; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 4px 20px rgba(0,0,0,0.2); display: inline-block; cursor: pointer; }
     .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,0.3); }
-    .btn-outline { padding: 14px 32px; background: transparent; color: white; border: 2px solid rgba(255,255,255,0.5); border-radius: 50px; font-size: 1rem; font-weight: 400; text-decoration: none; transition: background 0.2s, border-color 0.2s; }
+    .btn-outline { padding: 14px 32px; background: transparent; color: white; border: 2px solid rgba(255,255,255,0.5); border-radius: 50px; font-size: 1rem; font-weight: 400; text-decoration: none; transition: background 0.2s, border-color 0.2s; cursor: pointer; }
     .btn-outline:hover { background: rgba(255,255,255,0.1); border-color: white; }
     .social-bar { position: absolute; top: 32px; left: 32px; display: flex; flex-direction: column; gap: 16px; }
     .social-bar a { color: rgba(255,255,255,0.4); transition: color 0.2s; }
@@ -58,7 +58,36 @@
     .adatkez a { color: var(--kek); }
     footer { background: var(--sotet); color: rgba(255,255,255,0.5); text-align: center; padding: 40px 20px; font-size: 0.85rem; line-height: 1.8; }
     footer a { color: var(--vilagos); text-decoration: none; }
-    @media (max-width: 600px) { .join-section { padding: 40px 24px; margin: 0 20px 80px; } .adatkez { padding: 24px; } .social-bar { left: 16px; bottom: 16px; } }
+    @media (max-width: 600px) { .join-section { padding: 40px 24px; margin: 0 20px 80px; } .adatkez { padding: 24px; } .social-bar { left: 16px; bottom: 16px; top: auto; } }
+
+    .pm-overlay { position: fixed; inset: 0; background: rgba(26,61,92,0.6); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 1000; }
+    .pm-overlay[hidden] { display: none; }
+    .pm-box { background: white; border-radius: 20px; padding: 32px 28px; width: 100%; max-width: 440px; max-height: 92vh; overflow-y: auto; position: relative; box-shadow: 0 20px 60px rgba(0,0,0,0.35); }
+    .pm-x { position: absolute; top: 12px; right: 16px; background: none; border: none; font-size: 1.8rem; color: var(--szurke); cursor: pointer; line-height: 1; }
+    .pm-box h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--sotet); margin-bottom: 12px; }
+    .pm-box p { font-size: 0.95rem; margin-bottom: 12px; }
+    .pm-box input { width: 100%; padding: 12px 14px; margin-bottom: 12px; border: 1px solid rgba(74,144,196,0.35); border-radius: 10px; font: inherit; font-size: 1rem; color: var(--sotet); }
+    .pm-btn { width: 100%; padding: 13px; background: linear-gradient(135deg, var(--sotet), var(--kek)); color: white; border: none; border-radius: 50px; font: inherit; font-weight: 500; font-size: 1rem; cursor: pointer; }
+    .pm-btn:disabled { opacity: 0.6; cursor: default; }
+    .pm-msg { min-height: 1.3em; margin-bottom: 10px; font-size: 0.9rem; color: #b3261e; }
+    .pm-msg.ok { color: #1e7a3c; }
+    .pm-small { font-size: 0.85rem !important; text-align: center; }
+    .pm-small a { color: var(--kek); }
+    .pm-nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .pm-nav button { background: var(--feher); border: none; width: 36px; height: 36px; border-radius: 50%; font-size: 1.1rem; cursor: pointer; color: var(--sotet); }
+    .pm-nav strong { font-family: 'Playfair Display', serif; color: var(--sotet); }
+    .pm-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; margin-bottom: 16px; }
+    .pm-grid .pm-dow { font-size: 0.7rem; color: var(--szurke); padding: 4px 0; }
+    .pm-day { aspect-ratio: 1; border: none; background: transparent; border-radius: 50%; font: inherit; font-size: 0.9rem; color: var(--sotet); cursor: pointer; }
+    .pm-day:hover { background: var(--feher); }
+    .pm-day.has { font-weight: 500; background: var(--vilagos); }
+    .pm-day.sel { background: var(--sotet); color: white; }
+    .pm-ev { border: 1px solid rgba(74,144,196,0.2); border-radius: 12px; padding: 14px; margin-bottom: 10px; }
+    .pm-ev h4 { font-family: 'Playfair Display', serif; color: var(--sotet); margin-bottom: 4px; }
+    .pm-ev .pm-meta { font-size: 0.8rem; color: var(--szurke); margin-bottom: 8px; }
+    .pm-ev p { font-size: 0.9rem; margin-bottom: 10px; }
+    .pm-ev .pm-btn { padding: 10px; font-size: 0.9rem; }
+    .pm-ev .pm-done { color: #1e7a3c; font-weight: 500; font-size: 0.9rem; }
   </style>
 </head>
 <body>
@@ -70,11 +99,11 @@
   <h1>Kék Ló<br>Zeneterápiás Egyesület</h1>
   <p class="tagline">Szürrealista házi művház. Szervezett programok, szervezetlen nyitvatartás.</p>
   <div class="hero-btns">
-  <a href="#tagfelvetel" class="btn-primary">🐴 Csatlakozz hozzánk</a>
-  <a href="https://www.facebook.com/keklomaganmuvhaz/events" target="_blank" class="btn-outline">🎪 Programok</a>
-  <a href="https://4fund.com/hu/99gv34" target="_blank" class="btn-outline">🦄 Adományozok</a>
-  <a href="#rolunk" class="btn-outline">Tudj meg többet</a>
-</div>
+    <a href="#tagfelvetel" class="btn-primary">🐴 Csatlakozz hozzánk</a>
+    <a href="#programok" id="programok-btn" class="btn-outline">🎪 Programok</a>
+    <a href="https://4fund.com/hu/99gv34" target="_blank" class="btn-outline">🦄 Adományozok</a>
+    <a href="#rolunk" class="btn-outline">Tudj meg többet</a>
+  </div>
   <div class="social-bar">
     <a href="https://www.facebook.com/keklomaganmuvhaz" target="_blank" title="Facebook">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
@@ -117,7 +146,6 @@
   <p>A Kék Ló Zeneterápiás Egyesület 2026-ban alakult. Célunk a zene és hangterápia módszereinek alkalmazásával a mentális és lelki jóllét támogatása, közösségi és kulturális értékteremtés.</p>
   <p>Hiszünk abban, hogy a zene mindenkié – nem kell hozzá más, csak nyitottság és jelenlét.</p>
   <p>Egyre nehezebb olyan közösségi tereket létrehozni, ahol az emberek egyszerűen csak együtt lehetnek.</p>
-
   <p>A Kék Ló erre a kérdésre is próbál saját választ adni.</p>
   <div class="cards">
     <div class="card">
@@ -202,76 +230,6 @@
   <br>
   <p style="font-size:0.75rem;">© 2026 Kék Ló Zeneterápiás Egyesület · Minden jog fenntartva</p>
 </footer>
-<!-- Másold be az index.html-be, közvetlenül a </body> elé -->
-<style>
-  .pm-overlay { position: fixed; inset: 0; background: rgba(26,61,92,0.6); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 1000; }
-  .pm-overlay[hidden] { display: none; }
-  .pm-box { background: white; border-radius: 20px; padding: 32px 28px; width: 100%; max-width: 440px; max-height: 92vh; overflow-y: auto; position: relative; box-shadow: 0 20px 60px rgba(0,0,0,0.35); }
-  .pm-x { position: absolute; top: 12px; right: 16px; background: none; border: none; font-size: 1.8rem; color: var(--szurke); cursor: pointer; line-height: 1; }
-  .pm-box h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--sotet); margin-bottom: 12px; }
-  .pm-box p { font-size: 0.95rem; margin-bottom: 12px; }
-  .pm-box input { width: 100%; padding: 12px 14px; margin-bottom: 12px; border: 1px solid rgba(74,144,196,0.35); border-radius: 10px; font: inherit; font-size: 1rem; color: var(--sotet); }
-  .pm-btn { width: 100%; padding: 13px; background: linear-gradient(135deg, var(--sotet), var(--kek)); color: white; border: none; border-radius: 50px; font: inherit; font-weight: 500; font-size: 1rem; cursor: pointer; }
-  .pm-btn:disabled { opacity: 0.6; cursor: default; }
-  .pm-msg { min-height: 1.3em; margin-bottom: 10px; font-size: 0.9rem; color: #b3261e; }
-  .pm-msg.ok { color: #1e7a3c; }
-  .pm-small { font-size: 0.85rem !important; text-align: center; }
-  .pm-small a { color: var(--kek); }
-  .pm-nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-  .pm-nav button { background: var(--feher); border: none; width: 36px; height: 36px; border-radius: 50%; font-size: 1.1rem; cursor: pointer; color: var(--sotet); }
-  .pm-nav strong { font-family: 'Playfair Display', serif; color: var(--sotet); }
-  .pm-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; margin-bottom: 16px; }
-  .pm-grid .pm-dow { font-size: 0.7rem; color: var(--szurke); padding: 4px 0; }
-  .pm-day { aspect-ratio: 1; border: none; background: transparent; border-radius: 50%; font: inherit; font-size: 0.9rem; color: var(--sotet); cursor: pointer; position: relative; }
-  .pm-day:hover { background: var(--feher); }
-  .pm-day.has { font-weight: 500; background: var(--vilagos); }
-  .pm-day.sel { background: var(--sotet); color: white; }
-  .pm-ev { border: 1px solid rgba(74,144,196,0.2); border-radius: 12px; padding: 14px; margin-bottom: 10px; }
-  .pm-ev h4 { font-family: 'Playfair Display', serif; color: var(--sotet); margin-bottom: 4px; }
-  .pm-ev .pm-meta { font-size: 0.8rem; color: var(--szurke); margin-bottom: 8px; }
-  .pm-ev p { font-size: 0.9rem; margin-bottom: 10px; }
-  .pm-ev .pm-btn { padding: 10px; font-size: 0.9rem; }
-  .pm-ev .pm-done { color: #1e7a3c; font-weight: 500; font-size: 0.9rem; }
-</style>
-
-<div class="pm-overlay" id="pm" hidden>
-  <div class="pm-box">
-    <button class="pm-x" id="pm-close" aria-label="Bezár">×</button>
-    <div id="pm-body"></div>
-  </div>
-</div>
-
-<!-- Másold be az index.html-be, közvetlenül a </body> elé -->
-<style>
-  .pm-overlay { position: fixed; inset: 0; background: rgba(26,61,92,0.6); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 1000; }
-  .pm-overlay[hidden] { display: none; }
-  .pm-box { background: white; border-radius: 20px; padding: 32px 28px; width: 100%; max-width: 440px; max-height: 92vh; overflow-y: auto; position: relative; box-shadow: 0 20px 60px rgba(0,0,0,0.35); }
-  .pm-x { position: absolute; top: 12px; right: 16px; background: none; border: none; font-size: 1.8rem; color: var(--szurke); cursor: pointer; line-height: 1; }
-  .pm-box h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--sotet); margin-bottom: 12px; }
-  .pm-box p { font-size: 0.95rem; margin-bottom: 12px; }
-  .pm-box input { width: 100%; padding: 12px 14px; margin-bottom: 12px; border: 1px solid rgba(74,144,196,0.35); border-radius: 10px; font: inherit; font-size: 1rem; color: var(--sotet); }
-  .pm-btn { width: 100%; padding: 13px; background: linear-gradient(135deg, var(--sotet), var(--kek)); color: white; border: none; border-radius: 50px; font: inherit; font-weight: 500; font-size: 1rem; cursor: pointer; }
-  .pm-btn:disabled { opacity: 0.6; cursor: default; }
-  .pm-msg { min-height: 1.3em; margin-bottom: 10px; font-size: 0.9rem; color: #b3261e; }
-  .pm-msg.ok { color: #1e7a3c; }
-  .pm-small { font-size: 0.85rem !important; text-align: center; }
-  .pm-small a { color: var(--kek); }
-  .pm-nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-  .pm-nav button { background: var(--feher); border: none; width: 36px; height: 36px; border-radius: 50%; font-size: 1.1rem; cursor: pointer; color: var(--sotet); }
-  .pm-nav strong { font-family: 'Playfair Display', serif; color: var(--sotet); }
-  .pm-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; margin-bottom: 16px; }
-  .pm-grid .pm-dow { font-size: 0.7rem; color: var(--szurke); padding: 4px 0; }
-  .pm-day { aspect-ratio: 1; border: none; background: transparent; border-radius: 50%; font: inherit; font-size: 0.9rem; color: var(--sotet); cursor: pointer; position: relative; }
-  .pm-day:hover { background: var(--feher); }
-  .pm-day.has { font-weight: 500; background: var(--vilagos); }
-  .pm-day.sel { background: var(--sotet); color: white; }
-  .pm-ev { border: 1px solid rgba(74,144,196,0.2); border-radius: 12px; padding: 14px; margin-bottom: 10px; }
-  .pm-ev h4 { font-family: 'Playfair Display', serif; color: var(--sotet); margin-bottom: 4px; }
-  .pm-ev .pm-meta { font-size: 0.8rem; color: var(--szurke); margin-bottom: 8px; }
-  .pm-ev p { font-size: 0.9rem; margin-bottom: 10px; }
-  .pm-ev .pm-btn { padding: 10px; font-size: 0.9rem; }
-  .pm-ev .pm-done { color: #1e7a3c; font-weight: 500; font-size: 0.9rem; }
-</style>
 
 <div class="pm-overlay" id="pm" hidden>
   <div class="pm-box">
@@ -282,7 +240,8 @@
 
 <script>
 (function () {
-  const API = 'https://script.google.com/macros/s/AKfycbwjo874uV22oyVrILB8Gl3gW4kmBE_uUKNMzFU8eT8/dev';
+  // Írd be ide a Deploy -> New deployment -> Web app után kapott /exec URL-t!
+  const API = 'https://script.google.com/macros/s/AKfycbwjo874uV22oyVrILB8Gl3gW4kmBE_uUKNMzFU8eT8/exec';
   const FORM = 'https://forms.gle/Vyf7BvmNMbBAo3Qo6';
   const HONAPOK = ['Január','Február','Március','Április','Május','Június','Július','Augusztus','Szeptember','Október','November','December'];
   const $ = s => document.querySelector(s);
@@ -291,7 +250,11 @@
   let auth = null, events = [], cur = new Date(), sel = null, notice = '';
 
   async function api(body) {
-    const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) });
+    const r = await fetch(API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(body)
+    });
     return r.json();
   }
 
@@ -303,23 +266,26 @@
       '<h3>Programok</h3>' +
       '<p>Add meg az e-mail címed és a tagkódod a programnaptár megnyitásához.</p>' +
       '<input id="pm-email" type="email" placeholder="E-mail cím" autocomplete="email">' +
-      '<input id="pm-code" placeholder="Tagkód" autocomplete="off" autocapitalize="characters">' +
+      '<input id="pm-code" placeholder="Tagkód (pl. KLZ-2026-1)" autocomplete="off" autocapitalize="characters">' +
       '<div class="pm-msg" id="pm-msg">' + (msg || '') + '</div>' +
-      '<button class="pm-btn" id="pm-go">Belépés</button>';
+      '<button class="pm-btn" id="pm-go">Belépés</button>' +
+      '<p class="pm-small" style="margin-top:14px;">Még nincs tagkódod? <a href="' + FORM + '" target="_blank">Töltsd ki a tagfelvételi űrlapot!</a></p>';
     $('#pm-go').onclick = login;
     $('#pm-code').onkeydown = e => { if (e.key === 'Enter') login(); };
   }
 
   async function login() {
-    const email = $('#pm-email').value.trim(), code = $('#pm-code').value.trim();
+    const email = $('#pm-email').value.trim();
+    const code = $('#pm-code').value.trim();
     if (!email || !code) { $('#pm-msg').textContent = 'Kérlek, add meg mindkét adatot.'; return; }
-    $('#pm-go').disabled = true; $('#pm-go').textContent = 'Ellenőrzés...';
+    $('#pm-go').disabled = true;
+    $('#pm-go').textContent = 'Ellenőrzés...';
     try {
       const r = await api({ action: 'events', email, code });
       if (r.ok) { auth = { email, code, name: r.name }; events = r.events; sel = null; showCal(); return; }
       showLogin(r.error === 'locked'
         ? 'Túl sok sikertelen próbálkozás. Próbáld újra 15 perc múlva.'
-        : '<span style="color:var(--sotet)">Hibás e-mail vagy tagkód. Próbáld újra! Még nem vagy tag? </span><a href="' + FORM + '" target="_blank" style="color:#d32f2f;font-weight:500">Csatlakozz!</a>');
+        : 'Hibás e-mail vagy tagkód (vagy a tagság még nincs elfogadva). <a href="' + FORM + '" target="_blank">Regisztrálj itt!</a>');
     } catch (e) {
       showLogin('Hiba történt, próbáld újra később.');
     }
@@ -344,9 +310,11 @@
       const day = by[sel] || [];
       list = day.length ? day.map(e => {
         const full = e.capacity && e.taken >= e.capacity;
-        const action = e.registered ? '<div class="pm-done">✓ Regisztráltál</div>'
-          : full ? '<div class="pm-meta">Az esemény betelt.</div>'
-          : '<button class="pm-btn" data-reg="' + esc(e.id) + '">Regisztráció</button>';
+        const action = e.registered
+          ? '<div class="pm-done">✓ Regisztráltál</div>'
+          : full
+            ? '<div class="pm-meta">Az esemény betelt.</div>'
+            : '<button class="pm-btn" data-reg="' + esc(e.id) + '">Regisztráció</button>';
         return '<div class="pm-ev"><h4>' + esc(e.title) + '</h4>' +
           '<div class="pm-meta">' + esc(e.time) + (e.capacity ? ' · ' + e.taken + '/' + e.capacity + ' hely' : '') + '</div>' +
           (e.desc ? '<p>' + esc(e.desc) + '</p>' : '') + action + '</div>';

@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Programok · Kék Ló Zeneterápiás Egyesület</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #0b1c2c;
+      --bg-mid: #122c44;
+      --bg-card: #14324d;
+      --bg-card-hover: #193c5c;
+      --sotet: #1a3d5c;
+      --kek: #4a90c4;
+      --accent: #7ec8e3;
+      --vilagos: #cbe8f8;
+      --text-main: #f1f6fa;
+      --text-muted: #9eb7cc;
+      --border: rgba(126, 200, 227, 0.16);
+      --ok: #4cd488;
+      --err: #ff7a70;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at 80% 0%, rgba(74, 144, 196, 0.22) 0%, transparent 45%),
+                  linear-gradient(180deg, var(--bg-deep) 0%, #0e2438 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      font-weight: 300;
+      line-height: 1.6;
+    }
+
+    a { color: inherit; }
+
+    /* Fejléc / navigáció */
+    .topbar {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 28, 44, 0.85);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    .brand img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid rgba(126, 200, 227, 0.45);
+    }
+    .brand-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      color: #fff;
+      line-height: 1.15;
+    }
+    .brand-sub {
+      font-size: 0.72rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 500;
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .user-badge {
+      font-size: 0.85rem;
+      color: var(--vilagos);
+      background: rgba(126, 200, 227, 0.12);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+    .btn-ghost {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: transparent;
+      color: #fff;
+      font: inherit;
+      font-size: 0.85rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: var(--accent);
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 36px 24px 84px;
+    }
+
+    /* Belépő kártya */
+    .auth-card {
+      max-width: 480px;
+      margin: 36px auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 36px 32px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+    .auth-card .eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+    .auth-card h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+    .auth-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 22px;
+    }
+    .field-label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--vilagos);
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+    .input-dark {
+      width: 100%;
+      padding: 13px 16px;
+      margin-bottom: 16px;
+      background: rgba(9, 23, 36, 0.75);
+      border: 1px solid rgba(126, 200, 227, 0.28);
+      border-radius: 12px;
+      color: #fff;
+      font: inherit;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .input-dark:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(126, 200, 227, 0.15);
+    }
+    .btn-primary {
+      width: 100%;
+      padding: 14px 22px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--kek), var(--accent));
+      color: #081826;
+      font: inherit;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.18s, box-shadow 0.18s, opacity 0.18s;
+      box-shadow: 0 10px 28px rgba(74, 144, 196, 0.28);
+    }
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 34px rgba(126, 200, 227, 0.35);
+    }
+    .btn-primary:disabled {
+      opacity: 0.55;
+      cursor: default;
+    }
+    .msg-box {
+      min-height: 1.4em;
+      font-size: 0.9rem;
+      color: var(--err);
+      margin-bottom: 12px;
+    }
+    .msg-box.ok { color: var(--ok); }
+    .auth-foot {
+      margin-top: 18px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+    .auth-foot a { color: var(--accent); text-decoration: underline; }
+
+    /* Programnézet fejléce és szűrők */
+    .page-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .page-head .eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+    .page-head h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      color: #fff;
+      line-height: 1.1;
+    }
+    .page-head p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-top: 6px;
+    }
+
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .month-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(20, 50, 77, 0.55);
+      color: var(--vilagos);
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 400;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .pill:hover {
+      border-color: var(--accent);
+      background: rgba(74, 144, 196, 0.2);
+    }
+    .pill.active {
+      background: var(--accent);
+      color: #081826;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+    .filter-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .day-clear {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(126, 200, 227, 0.35);
+      background: rgba(126, 200, 227, 0.14);
+      color: #fff;
+      font: inherit;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    /* Kétszintes nézet: bal oldalon kompakt naptár, jobb oldalon Akvárium-stílusú programsorok */
+    .layout-grid {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .layout-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .cal-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      position: sticky;
+      top: 86px;
+    }
+    @media (max-width: 900px) {
+      .cal-panel { position: static; }
+    }
+    .cal-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .cal-nav strong {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: #fff;
+    }
+    .cal-nav button {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(9, 23, 36, 0.65);
+      color: #fff;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .cal-nav button:hover {
+      border-color: var(--accent);
+      background: rgba(74, 144, 196, 0.22);
+    }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      text-align: center;
+    }
+    .cal-dow {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 4px 0 8px;
+      letter-spacing: 0.5px;
+    }
+    .cal-day {
+      aspect-ratio: 1;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--text-main);
+      font: inherit;
+      font-size: 0.88rem;
+      cursor: pointer;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .cal-day:hover {
+      background: rgba(126, 200, 227, 0.12);
+    }
+    .cal-day.has {
+      background: rgba(74, 144, 196, 0.24);
+      border-color: rgba(126, 200, 227, 0.45);
+      font-weight: 600;
+      color: #fff;
+    }
+    .cal-day.has::after {
+      content: '';
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+      position: absolute;
+      bottom: 4px;
+    }
+    .cal-day.sel {
+      background: var(--accent);
+      color: #081826;
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+    .cal-day.sel::after {
+      background: #081826;
+    }
+    .cal-hint {
+      margin-top: 14px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* Akvárium-stílusú vízszintes programsorok */
+    .event-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .ev-row {
+      display: grid;
+      grid-template-columns: 112px 1fr auto;
+      gap: 20px;
+      align-items: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 22px;
+      transition: transform 0.18s, background 0.18s, border-color 0.18s;
+    }
+    .ev-row:hover {
+      transform: translateY(-2px);
+      background: var(--bg-card-hover);
+      border-color: rgba(126, 200, 227, 0.35);
+    }
+    @media (max-width: 680px) {
+      .ev-row {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 16px;
+      }
+    }
+
+    .ev-date {
+      border-right: 1px solid var(--border);
+      padding-right: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    @media (max-width: 680px) {
+      .ev-date {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding-right: 0;
+        padding-bottom: 10px;
+        flex-direction: row;
+        align-items: baseline;
+        justify-content: flex-start;
+        gap: 10px;
+      }
+    }
+    .ev-month {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 1.8px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .ev-daynum {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.05;
+    }
+    .ev-dow {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      text-transform: lowercase;
+    }
+
+    .ev-main h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      color: #fff;
+      margin-bottom: 6px;
+      line-height: 1.25;
+    }
+    .ev-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.84rem;
+      color: var(--vilagos);
+      margin-bottom: 8px;
+    }
+    .ev-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(126, 200, 227, 0.45);
+      padding-bottom: 1px;
+    }
+    .ev-link:hover {
+      color: #fff;
+      border-bottom-style: solid;
+    }
+
+    .ev-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      min-width: 148px;
+    }
+    @media (max-width: 680px) {
+      .ev-actions {
+        align-items: stretch;
+        min-width: 0;
+      }
+    }
+    .btn-reg {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, var(--kek), var(--accent));
+      color: #081826;
+      font: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.15s, opacity 0.15s;
+    }
+    .btn-reg:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+    .btn-reg:disabled {
+      opacity: 0.6;
+      cursor: default;
+    }
+    .badge-done {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(76, 212, 136, 0.14);
+      border: 1px solid rgba(76, 212, 136, 0.35);
+      color: var(--ok);
+      font-size: 0.84rem;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .badge-full {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .empty-state {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 40px 24px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">
+      <img src="logo.jpg" alt="Kék Ló logó">
+      <div>
+        <div class="brand-title">Kék Ló Programok</div>
+        <div class="brand-sub">Zeneterápiás Egyesület</div>
+      </div>
+    </a>
+    <div class="top-actions">
+      <span class="user-badge" id="user-badge" hidden></span>
+      <button class="btn-ghost" id="logout-btn" type="button" hidden>Kilépés</button>
+      <a class="btn-ghost" href="index.html">← Főoldal</a>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- Bejelentkezés -->
+  <section class="auth-card" id="auth-view">
+    <div class="eyebrow">Tagi belépés</div>
+    <h1>Programnaptár</h1>
+    <p>Add meg a regisztrált e-mail címed és a tagkódod az aktuális programok megtekintéséhez és a regisztrációhoz.</p>
+
+    <label class="field-label" for="in-email">E-mail cím</label>
+    <input class="input-dark" id="in-email" type="email" placeholder="nev@pelda.hu" autocomplete="email">
+
+    <label class="field-label" for="in-code">Tagkód</label>
+    <input class="input-dark" id="in-code" type="text" placeholder="pl. KLZ-2026-1" autocomplete="off" autocapitalize="characters">
+
+    <div class="msg-box" id="auth-msg"></div>
+    <button class="btn-primary" id="login-btn" type="button">Belépés a programokhoz</button>
+
+    <div class="auth-foot">
+      Még nincs tagkódod? <a id="form-link" href="https://forms.gle/Vyf7BvmNMbBAo3Qo6" target="_blank" rel="noopener noreferrer">Töltsd ki a tagfelvételi űrlapot</a>.
+    </div>
+  </section>
+
+  <!-- Programok nézet -->
+  <section id="program-view" hidden>
+    <div class="page-head">
+      <div>
+        <div class="eyebrow">Havi műsor &amp; regisztráció</div>
+        <h1 id="welcome-title">Programok</h1>
+        <p id="welcome-sub">Kattints egy napra a naptárban a szűréshez, vagy böngészd végig a kiválasztott hónap eseményeit.</p>
+      </div>
+    </div>
+
+    <div class="filter-bar">
+      <div class="month-pills" id="month-pills"></div>
+      <div class="filter-right">
+        <button class="day-clear" id="clear-day-btn" type="button" hidden>✕ Nap-szűrő törlése</button>
+      </div>
+    </div>
+
+    <div class="msg-box ok" id="top-notice"></div>
+
+    <div class="layout-grid">
+      <aside class="cal-panel">
+        <div class="cal-nav">
+          <button id="cal-prev" type="button" aria-label="Előző hónap">‹</button>
+          <strong id="cal-label"></strong>
+          <button id="cal-next" type="button" aria-label="Következő hónap">›</button>
+        </div>
+        <div class="cal-grid" id="cal-grid"></div>
+        <div class="cal-hint">A kiemelt, pöttyös napokon van meghirdetett program. Kattints egy napra az aznapi eseményekhez.</div>
+      </aside>
+
+      <div class="event-feed" id="event-feed"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  const API = 'https://script.google.com/macros/s/AKfycbycPiWxghpoeQ4NwxspZpAoHrLLK6S-goopgAWq81oS0VvJmPl3FeyWK8kmbOWxFjot/exec';
+  const FORM = 'https://forms.gle/Vyf7BvmNMbBAo3Qo6';
+  const STORAGE_KEY = 'keklo_program_auth_v1';
+
+  const HONAPOK = [
+    'Január','Február','Március','Április','Május','Június',
+    'Július','Augusztus','Szeptember','Október','November','December'
+  ];
+  const HONAP_ROVID = [
+    'Jan.','Febr.','Márc.','Ápr.','Máj.','Jún.',
+    'Júl.','Aug.','Szept.','Okt.','Nov.','Dec.'
+  ];
+  const NAPNEVEK = ['vasárnap','hétfő','kedd','szerda','csütörtök','péntek','szombat'];
+
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[c]));
+
+  let auth = null;
+  let events = [];
+  let calDate = new Date();
+  let selectedMonthKey = ''; // pl. '2026-12' vagy 'all'
+  let selectedDay = '';      // pl. '2026-12-18' vagy ''
+  let noticeText = '';
+
+  async function api(body) {
+    const r = await fetch(API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(body)
+    });
+    return r.json();
+  }
+
+  function formatDateParts(dateStr) {
+    const parts = String(dateStr || '').split('-').map(Number);
+    if (parts.length !== 3 || parts.some(isNaN)) {
+      return { ym: '', monthShort: '', dayNum: dateStr || '', dow: '' };
+    }
+    const [y, m, d] = parts;
+    const dt = new Date(y, m - 1, d);
+    return {
+      ym: y + '-' + String(m).padStart(2, '0'),
+      monthShort: HONAP_ROVID[m - 1] || '',
+      dayNum: String(d).padStart(2, '0'),
+      dow: NAPNEVEK[dt.getDay()] || ''
+    };
+  }
+
+  function safeUrl(val) {
+    const s = String(val || '').trim();
+    if (!s) return '';
+    if (/^https?:\/\//i.test(s)) return s;
+    if (/^(www\.|facebook\.com|fb\.me|instagram\.com)/i.test(s)) return 'https://' + s;
+    return '';
+  }
+
+  function showAuth(msg) {
+    $('#program-view').hidden = true;
+    $('#auth-view').hidden = false;
+    $('#user-badge').hidden = true;
+    $('#logout-btn').hidden = true;
+    $('#auth-msg').innerHTML = msg || '';
+  }
+
+  async function doLogin(email, code, silent) {
+    if (!email || !code) {
+      if (!silent) $('#auth-msg').textContent = 'Kérlek, add meg mindkét adatot.';
+      return;
+    }
+    $('#login-btn').disabled = true;
+    $('#login-btn').textContent = 'Ellenőrzés...';
+    $('#auth-msg').textContent = '';
+
+    try {
+      const r = await api({ action: 'events', email, code });
+      if (r.ok) {
+        auth = { email, code, name: r.name };
+        events = Array.isArray(r.events) ? r.events : [];
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ email, code })); } catch (e) {}
+
+        // Alapértelmezett hónap: aktuális hónap, ha van benne esemény, különben az első esemény hónapja
+        const now = new Date();
+        const currentYm = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
+        const hasCurrent = events.some(e => formatDateParts(e.date).ym === currentYm);
+        if (hasCurrent) {
+          selectedMonthKey = currentYm;
+          calDate = new Date(now.getFullYear(), now.getMonth(), 1);
+        } else if (events.length) {
+          const firstParts = String(events[0].date || '').split('-').map(Number);
+          if (firstParts.length === 3 && !firstParts.some(isNaN)) {
+            selectedMonthKey = firstParts[0] + '-' + String(firstParts[1]).padStart(2, '0');
+            calDate = new Date(firstParts[0], firstParts[1] - 1, 1);
+          } else {
+            selectedMonthKey = 'all';
+          }
+        } else {
+          selectedMonthKey = 'all';
+        }
+        selectedDay = '';
+
+        $('#auth-view').hidden = true;
+        $('#program-view').hidden = false;
+        $('#user-badge').hidden = false;
+        $('#logout-btn').hidden = false;
+        $('#user-badge').textContent = r.name + ' · ' + code.toUpperCase();
+        $('#welcome-title').textContent = 'Szia, ' + r.name + '!';
+        renderAll();
+        return;
+      }
+
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      if (!silent) {
+        showAuth(r.error === 'locked'
+          ? 'Túl sok sikertelen próbálkozás. Próbáld újra 15 perc múlva.'
+          : 'Hibás e-mail vagy tagkód (vagy a tagság még nincs elfogadva). <a href="' + FORM + '" target="_blank" rel="noopener noreferrer">Regisztrálj itt!</a>');
+      }
+    } catch (e) {
+      if (!silent) showAuth('Hiba történt a kapcsolódás során, próbáld újra később.');
+    } finally {
+      $('#login-btn').disabled = false;
+      $('#login-btn').textContent = 'Belépés a programokhoz';
+    }
+  }
+
+  function renderMonthPills() {
+    const monthMap = new Map();
+    events.forEach(ev => {
+      const p = formatDateParts(ev.date);
+      if (p.ym) {
+        const [y, m] = p.ym.split('-').map(Number);
+        monthMap.set(p.ym, y + '. ' + HONAPOK[m - 1]);
+      }
+    });
+
+    const sortedMonths = Array.from(monthMap.entries()).sort((a, b) => a[0].localeCompare(b[0]));
+    let html = '<button class="pill' + (selectedMonthKey === 'all' ? ' active' : '') + '" data-m="all">Összes hónap</button>';
+    sortedMonths.forEach(([ym, label]) => {
+      html += '<button class="pill' + (selectedMonthKey === ym ? ' active' : '') + '" data-m="' + ym + '">' + esc(label) + '</button>';
+    });
+
+    $('#month-pills').innerHTML = html;
+    document.querySelectorAll('#month-pills .pill').forEach(btn => {
+      btn.onclick = () => {
+        selectedMonthKey = btn.dataset.m;
+        selectedDay = '';
+        if (selectedMonthKey !== 'all') {
+          const [y, m] = selectedMonthKey.split('-').map(Number);
+          calDate = new Date(y, m - 1, 1);
+        }
+        renderAll();
+      };
+    });
+  }
+
+  function renderCalendar() {
+    const y = calDate.getFullYear();
+    const m = calDate.getMonth();
+    $('#cal-label').textContent = y + '. ' + HONAPOK[m];
+
+    const offset = (new Date(y, m, 1).getDay() + 6) % 7;
+    const daysInMonth = new Date(y, m + 1, 0).getDate();
+    const byDate = {};
+    events.forEach(ev => {
+      byDate[ev.date] = (byDate[ev.date] || 0) + 1;
+    });
+
+    let cells = ['H','K','Sz','Cs','P','Sz','V']
+      .map(d => '<span class="cal-dow">' + d + '</span>').join('');
+    for (let i = 0; i < offset; i++) cells += '<span></span>';
+    for (let d = 1; d <= daysInMonth; d++) {
+      const key = y + '-' + String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+      const hasEv = !!byDate[key];
+      const isSel = key === selectedDay;
+      cells += '<button type="button" class="cal-day' + (hasEv ? ' has' : '') + (isSel ? ' sel' : '') + '" data-d="' + key + '">' + d + '</button>';
+    }
+
+    $('#cal-grid').innerHTML = cells;
+    document.querySelectorAll('#cal-grid .cal-day').forEach(btn => {
+      btn.onclick = () => {
+        const dKey = btn.dataset.d;
+        if (selectedDay === dKey) {
+          selectedDay = '';
+        } else {
+          selectedDay = dKey;
+          const [yy, mm] = dKey.split('-');
+          selectedMonthKey = yy + '-' + mm;
+        }
+        renderAll();
+      };
+    });
+  }
+
+  function renderFeed() {
+    $('#clear-day-btn').hidden = !selectedDay;
+    $('#top-notice').textContent = noticeText;
+    noticeText = '';
+
+    let filtered = events.slice().sort((a, b) => String(a.date).localeCompare(String(b.date)));
+    if (selectedDay) {
+      filtered = filtered.filter(ev => ev.date === selectedDay);
+    } else if (selectedMonthKey && selectedMonthKey !== 'all') {
+      filtered = filtered.filter(ev => formatDateParts(ev.date).ym === selectedMonthKey);
+    }
+
+    if (!filtered.length) {
+      $('#event-feed').innerHTML = '<div class="empty-state">Erre a szűrésre jelenleg nincs meghirdetett program.</div>';
+      return;
+    }
+
+    $('#event-feed').innerHTML = filtered.map(ev => {
+      const p = formatDateParts(ev.date);
+      const isFull = ev.capacity && ev.taken >= ev.capacity;
+      const url = safeUrl(ev.desc);
+      const rawDesc = String(ev.desc || '').trim();
+
+      let actionHtml = '';
+      if (ev.registered) {
+        actionHtml = '<span class="badge-done">✓ Regisztráltál</span>';
+      } else if (isFull) {
+        actionHtml = '<span class="badge-full">Az esemény betelt</span>';
+      } else {
+        actionHtml = '<button type="button" class="btn-reg" data-reg="' + esc(ev.id) + '">Regisztráció</button>';
+      }
+
+      const capText = ev.capacity ? ('<span>· ' + esc(ev.taken) + '/' + esc(ev.capacity) + ' hely</span>') : '';
+      const timeText = ev.time ? ('<span>🕒 ' + esc(ev.time) + '</span>') : '';
+
+      let extraLinkOrText = '';
+      if (url) {
+        extraLinkOrText = '<a class="ev-link" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">Esemény adatlapja →</a>';
+      } else if (rawDesc) {
+        extraLinkOrText = '<div style="font-size:0.86rem;color:var(--text-muted);margin-top:4px;">' + esc(rawDesc) + '</div>';
+      }
+
+      return (
+        '<article class="ev-row">' +
+          '<div class="ev-date">' +
+            '<span class="ev-month">' + esc(p.monthShort) + '</span>' +
+            '<span class="ev-daynum">' + esc(p.dayNum) + '</span>' +
+            '<span class="ev-dow">' + esc(p.dow) + '</span>' +
+          '</div>' +
+          '<div class="ev-main">' +
+            '<h3>' + esc(ev.title) + '</h3>' +
+            '<div class="ev-meta">' + timeText + capText + '</div>' +
+            extraLinkOrText +
+          '</div>' +
+          '<div class="ev-actions">' + actionHtml + '</div>' +
+        '</article>'
+      );
+    }).join('');
+
+    document.querySelectorAll('[data-reg]').forEach(btn => {
+      btn.onclick = () => handleRegister(btn);
+    });
+  }
+
+  function renderAll() {
+    renderMonthPills();
+    renderCalendar();
+    renderFeed();
+  }
+
+  async function handleRegister(btn) {
+    btn.disabled = true;
+    btn.textContent = 'Regisztrálás...';
+    try {
+      const r = await api({
+        action: 'register',
+        email: auth.email,
+        code: auth.code,
+        eventId: btn.dataset.reg
+      });
+      const ev = events.find(e => e.id === btn.dataset.reg);
+      if (r.ok) {
+        if (ev) { ev.registered = true; ev.taken = r.taken; }
+        noticeText = '✓ Sikeres regisztráció! Visszaigazolást küldtünk e-mailben.';
+      } else if (r.error === 'already') {
+        if (ev) ev.registered = true;
+        noticeText = 'Erre az eseményre már regisztráltál.';
+      } else if (r.error === 'full') {
+        noticeText = 'Sajnos az esemény időközben betelt.';
+      } else {
+        noticeText = 'Nem sikerült a regisztráció, próbáld újra.';
+      }
+    } catch (e) {
+      noticeText = 'Hiba történt a regisztráció során.';
+    }
+    renderAll();
+  }
+
+  $('#login-btn').addEventListener('click', () => {
+    doLogin($('#in-email').value.trim(), $('#in-code').value.trim(), false);
+  });
+  $('#in-code').addEventListener('keydown', e => {
+    if (e.key === 'Enter') doLogin($('#in-email').value.trim(), $('#in-code').value.trim(), false);
+  });
+  $('#logout-btn').addEventListener('click', () => {
+    auth = null;
+    events = [];
+    try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    showAuth('');
+  });
+  $('#cal-prev').addEventListener('click', () => {
+    calDate = new Date(calDate.getFullYear(), calDate.getMonth() - 1, 1);
+    renderCalendar();
+  });
+  $('#cal-next').addEventListener('click', () => {
+    calDate = new Date(calDate.getFullYear(), calDate.getMonth() + 1, 1);
+    renderCalendar();
+  });
+  $('#clear-day-btn').addEventListener('click', () => {
+    selectedDay = '';
+    renderAll();
+  });
+
+  // Automatikus belépés, ha korábban már bejelentkezett ezen az eszközön
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+    if (saved && saved.email && saved.code) {
+      $('#in-email').value = saved.email;
+      $('#in-code').value = saved.code;
+      doLogin(saved.email, saved.code, true);
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

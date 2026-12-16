@@ -14,9 +14,36 @@
       --szurke:  #5a6e7f;
       --accent:  #7ec8e3;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body { font-family: 'Inter', sans-serif; background: var(--feher); color: var(--sotet); font-weight: 300; }
+
+    /* Jobb felső sarokban lévő látogatószámláló */
+    .visit-counter {
+      position: fixed;
+      top: 20px;
+      right: 24px;
+      z-index: 50;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(11, 28, 44, 0.78);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 400;
+      letter-spacing: 0.2px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      pointer-events: none;
+    }
+    .visit-counter strong {
+      color: var(--vilagos);
+      font-weight: 600;
+    }
+
     .hero { min-height: 100vh; background: linear-gradient(160deg, var(--sotet) 0%, #1e5a8a 50%, var(--kek) 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px 20px; position: relative; overflow: hidden; }
     .hero::before { content: ''; position: absolute; width: 600px; height: 600px; background: radial-gradient(circle, rgba(126,200,227,0.15) 0%, transparent 70%); top: -100px; right: -100px; pointer-events: none; }
     .logo-wrap { width: 160px; height: 160px; border-radius: 50%; overflow: hidden; border: 4px solid rgba(255,255,255,0.3); margin-bottom: 32px; box-shadow: 0 8px 40px rgba(0,0,0,0.3); }
@@ -58,10 +85,21 @@
     .adatkez a { color: var(--kek); }
     footer { background: var(--sotet); color: rgba(255,255,255,0.5); text-align: center; padding: 40px 20px; font-size: 0.85rem; line-height: 1.8; }
     footer a { color: var(--vilagos); text-decoration: none; }
-    @media (max-width: 600px) { .join-section { padding: 40px 24px; margin: 0 20px 80px; } .adatkez { padding: 24px; } .social-bar { left: 16px; bottom: 16px; top: auto; } }
+    @media (max-width: 600px) {
+      .join-section { padding: 40px 24px; margin: 0 20px 80px; }
+      .adatkez { padding: 24px; }
+      .social-bar { left: 16px; bottom: 16px; top: auto; }
+      .visit-counter { top: 14px; right: 14px; padding: 6px 12px; font-size: 0.78rem; }
+    }
   </style>
 </head>
 <body>
+
+<div class="visit-counter" id="visit-counter" aria-label="Weboldal látogatottsága">
+  <span>👁</span>
+  <strong id="visit-count">—</strong>
+  <span>látogatás</span>
+</div>
 
 <div class="hero">
   <div class="logo-wrap">
@@ -201,6 +239,33 @@
   <br>
   <p style="font-size:0.75rem;">© 2026 Kék Ló Zeneterápiás Egyesület · Minden jog fenntartva</p>
 </footer>
+
+<script>
+(function () {
+  const API = 'https://script.google.com/macros/s/AKfycbycPiWxghpoeQ4NwxspZpAoHrLLK6S-goopgAWq81oS0VvJmPl3FeyWK8kmbOWxFjot/exec';
+  const SESSION_KEY = 'keklo_visited_session_v1';
+  const elCount = document.getElementById('visit-count');
+
+  let alreadyCounted = false;
+  try {
+    alreadyCounted = sessionStorage.getItem(SESSION_KEY) === '1';
+  } catch (e) {}
+
+  fetch(API, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ action: 'visit', counted: alreadyCounted })
+  })
+    .then(r => r.json())
+    .then(data => {
+      if (data && data.ok && typeof data.count === 'number') {
+        elCount.textContent = data.count.toLocaleString('hu-HU');
+        try { sessionStorage.setItem(SESSION_KEY, '1'); } catch (e) {}
+      }
+    })
+    .catch(() => {});
+})();
+</script>
 
 </body>
 </html>

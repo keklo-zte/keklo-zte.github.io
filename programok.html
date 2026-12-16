@@ -405,7 +405,7 @@
       line-height: 1.45;
     }
 
-    /* Akvárium-stílusú vízszintes programsorok */
+    /* Akvárium-stílusú vízszintes programsorok + lenyitható leírás */
     .event-feed {
       display: flex;
       flex-direction: column;
@@ -422,10 +422,17 @@
       padding: 18px 22px;
       transition: transform 0.18s, background 0.18s, border-color 0.18s;
     }
+    .ev-row.expandable {
+      cursor: pointer;
+    }
     .ev-row:hover {
       transform: translateY(-2px);
       background: var(--bg-card-hover);
       border-color: rgba(126, 200, 227, 0.35);
+    }
+    .ev-row.open {
+      background: var(--bg-card-hover);
+      border-color: rgba(126, 200, 227, 0.45);
     }
     @media (max-width: 680px) {
       .ev-row {
@@ -484,10 +491,19 @@
     .ev-meta {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       gap: 12px;
       font-size: 0.84rem;
       color: var(--vilagos);
       margin-bottom: 8px;
+    }
+    .ev-toggle-hint {
+      font-size: 0.78rem;
+      color: var(--accent);
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
     .ev-link {
       display: inline-flex;
@@ -502,6 +518,28 @@
     .ev-link:hover {
       color: #fff;
       border-bottom-style: solid;
+    }
+
+    /* Sima lefele nyíló leírás blokk */
+    .ev-collapse {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.26s ease;
+    }
+    .ev-row.open .ev-collapse {
+      grid-template-rows: 1fr;
+    }
+    .ev-collapse-inner {
+      overflow: hidden;
+    }
+    .ev-longdesc {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.92rem;
+      color: var(--vilagos);
+      line-height: 1.65;
+      white-space: pre-line;
     }
 
     .ev-actions {
@@ -613,7 +651,7 @@
       <div>
         <div class="eyebrow">Havi műsor &amp; regisztráció</div>
         <h1 id="welcome-title">Programok</h1>
-        <p id="welcome-sub">Kattints egy napra a naptárban a szűréshez, vagy böngészd végig a kiválasztott hónap eseményeit.</p>
+        <p id="welcome-sub">Kattints egy napra a naptárban a szűréshez, vagy kattints a részletes programkártyára a leírás lenyitásához.</p>
       </div>
     </div>
 
@@ -668,6 +706,7 @@
   let calDate = new Date();
   let selectedMonthKey = ''; // pl. '2026-12' vagy 'all'
   let selectedDay = '';      // pl. '2026-12-18' vagy ''
+  let openEventIds = new Set();
   let noticeText = '';
 
   async function api(body) {
@@ -724,9 +763,9 @@
       if (r.ok) {
         auth = { email, code, name: r.name };
         events = Array.isArray(r.events) ? r.events : [];
+        openEventIds.clear();
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ email, code })); } catch (e) {}
 
-        // Alapértelmezett hónap: aktuális hónap, ha van benne esemény, különben az első esemény hónapja
         const now = new Date();
         const currentYm = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
         const hasCurrent = events.some(e => formatDateParts(e.date).ym === currentYm);
@@ -860,6 +899,9 @@
       const isFull = ev.capacity && ev.taken >= ev.capacity;
       const url = safeUrl(ev.desc);
       const rawDesc = String(ev.desc || '').trim();
+      const longDesc = String(ev.longDesc || '').trim();
+      const hasLong = !!longDesc;
+      const isOpen = hasLong && openEventIds.has(String(ev.id));
 
       let actionHtml = '';
       if (ev.registered) {
@@ -872,16 +914,23 @@
 
       const capText = ev.capacity ? ('<span>· ' + esc(ev.taken) + '/' + esc(ev.capacity) + ' hely</span>') : '';
       const timeText = ev.time ? ('<span>🕒 ' + esc(ev.time) + '</span>') : '';
+      const toggleHint = hasLong
+        ? '<span class="ev-toggle-hint">' + (isOpen ? 'Részletek elrejtése ▴' : 'Részletek ▾') + '</span>'
+        : '';
 
       let extraLinkOrText = '';
       if (url) {
-        extraLinkOrText = '<a class="ev-link" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">Esemény adatlapja →</a>';
+        extraLinkOrText = '<div><a class="ev-link" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">Esemény adatlapja →</a></div>';
       } else if (rawDesc) {
         extraLinkOrText = '<div style="font-size:0.86rem;color:var(--text-muted);margin-top:4px;">' + esc(rawDesc) + '</div>';
       }
 
+      const collapseHtml = hasLong
+        ? '<div class="ev-collapse"><div class="ev-collapse-inner"><div class="ev-longdesc">' + esc(longDesc) + '</div></div></div>'
+        : '';
+
       return (
-        '<article class="ev-row">' +
+        '<article class="ev-row' + (hasLong ? ' expandable' : '') + (isOpen ? ' open' : '') + '" data-ev-id="' + esc(ev.id) + '">' +
           '<div class="ev-date">' +
             '<span class="ev-month">' + esc(p.monthShort) + '</span>' +
             '<span class="ev-daynum">' + esc(p.dayNum) + '</span>' +
@@ -889,16 +938,39 @@
           '</div>' +
           '<div class="ev-main">' +
             '<h3>' + esc(ev.title) + '</h3>' +
-            '<div class="ev-meta">' + timeText + capText + '</div>' +
+            '<div class="ev-meta">' + timeText + capText + toggleHint + '</div>' +
             extraLinkOrText +
+            collapseHtml +
           '</div>' +
           '<div class="ev-actions">' + actionHtml + '</div>' +
         '</article>'
       );
     }).join('');
 
+    document.querySelectorAll('.ev-row.expandable').forEach(row => {
+      row.addEventListener('click', e => {
+        if (e.target.closest('a, button')) return;
+        const id = row.dataset.evId;
+        if (!id) return;
+        if (openEventIds.has(id)) {
+          openEventIds.delete(id);
+          row.classList.remove('open');
+        } else {
+          openEventIds.add(id);
+          row.classList.add('open');
+        }
+        const hint = row.querySelector('.ev-toggle-hint');
+        if (hint) {
+          hint.textContent = row.classList.contains('open') ? 'Részletek elrejtése ▴' : 'Részletek ▾';
+        }
+      });
+    });
+
     document.querySelectorAll('[data-reg]').forEach(btn => {
-      btn.onclick = () => handleRegister(btn);
+      btn.onclick = e => {
+        e.stopPropagation();
+        handleRegister(btn);
+      };
     });
   }
 
@@ -945,6 +1017,7 @@
   $('#logout-btn').addEventListener('click', () => {
     auth = null;
     events = [];
+    openEventIds.clear();
     try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
     showAuth('');
   });

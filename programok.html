@@ -338,9 +338,13 @@
       cursor: pointer;
       transition: border-color 0.2s, background 0.2s;
     }
-    .cal-nav button:hover {
+    .cal-nav button:hover:not(:disabled) {
       border-color: var(--accent);
       background: rgba(74, 144, 196, 0.22);
+    }
+    .cal-nav button:disabled {
+      opacity: 0.35;
+      cursor: default;
     }
     .cal-grid {
       display: grid;
@@ -709,6 +713,19 @@
   let openEventIds = new Set();
   let noticeText = '';
 
+  function getCurrentMonthKey() {
+    const now = new Date();
+    return now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
+  }
+
+  function getActiveEvents() {
+    const minYm = getCurrentMonthKey();
+    return events.filter(ev => {
+      const ym = formatDateParts(ev.date).ym;
+      return !ym || ym >= minYm;
+    });
+  }
+
   async function api(body) {
     const r = await fetch(API, {
       method: 'POST',
@@ -766,22 +783,26 @@
         openEventIds.clear();
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ email, code })); } catch (e) {}
 
+        const activeEvs = getActiveEvents();
         const now = new Date();
-        const currentYm = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
-        const hasCurrent = events.some(e => formatDateParts(e.date).ym === currentYm);
+        const currentYm = getCurrentMonthKey();
+        const hasCurrent = activeEvs.some(e => formatDateParts(e.date).ym === currentYm);
         if (hasCurrent) {
           selectedMonthKey = currentYm;
           calDate = new Date(now.getFullYear(), now.getMonth(), 1);
-        } else if (events.length) {
-          const firstParts = String(events[0].date || '').split('-').map(Number);
+        } else if (activeEvs.length) {
+          const sortedActive = activeEvs.slice().sort((a, b) => String(a.date).localeCompare(String(b.date)));
+          const firstParts = String(sortedActive[0].date || '').split('-').map(Number);
           if (firstParts.length === 3 && !firstParts.some(isNaN)) {
             selectedMonthKey = firstParts[0] + '-' + String(firstParts[1]).padStart(2, '0');
             calDate = new Date(firstParts[0], firstParts[1] - 1, 1);
           } else {
             selectedMonthKey = 'all';
+            calDate = new Date(now.getFullYear(), now.getMonth(), 1);
           }
         } else {
           selectedMonthKey = 'all';
+          calDate = new Date(now.getFullYear(), now.getMonth(), 1);
         }
         selectedDay = '';
 
@@ -810,8 +831,9 @@
   }
 
   function renderMonthPills() {
+    const activeEvs = getActiveEvents();
     const monthMap = new Map();
-    events.forEach(ev => {
+    activeEvs.forEach(ev => {
       const p = formatDateParts(ev.date);
       if (p.ym) {
         const [y, m] = p.ym.split('-').map(Number);
@@ -820,7 +842,7 @@
     });
 
     const sortedMonths = Array.from(monthMap.entries()).sort((a, b) => a[0].localeCompare(b[0]));
-    let html = '<button class="pill' + (selectedMonthKey === 'all' ? ' active' : '') + '" data-m="all">Összes hónap</button>';
+    let html = '<button class="pill' + (selectedMonthKey === 'all' ? ' active' : '') + '" data-m="all">Összes aktuális hónap</button>';
     sortedMonths.forEach(([ym, label]) => {
       html += '<button class="pill' + (selectedMonthKey === ym ? ' active' : '') + '" data-m="' + ym + '">' + esc(label) + '</button>';
     });
@@ -840,14 +862,26 @@
   }
 
   function renderCalendar() {
-    const y = calDate.getFullYear();
-    const m = calDate.getMonth();
+    const activeEvs = getActiveEvents();
+    const now = new Date();
+    const minYm = getCurrentMonthKey();
+
+    let y = calDate.getFullYear();
+    let m = calDate.getMonth();
+    const viewYm = y + '-' + String(m + 1).padStart(2, '0');
+    if (viewYm < minYm) {
+      y = now.getFullYear();
+      m = now.getMonth();
+      calDate = new Date(y, m, 1);
+    }
+
+    $('#cal-prev').disabled = (y + '-' + String(m + 1).padStart(2, '0')) <= minYm;
     $('#cal-label').textContent = y + '. ' + HONAPOK[m];
 
     const offset = (new Date(y, m, 1).getDay() + 6) % 7;
     const daysInMonth = new Date(y, m + 1, 0).getDate();
     const byDate = {};
-    events.forEach(ev => {
+    activeEvs.forEach(ev => {
       byDate[ev.date] = (byDate[ev.date] || 0) + 1;
     });
 
@@ -882,7 +916,7 @@
     $('#top-notice').textContent = noticeText;
     noticeText = '';
 
-    let filtered = events.slice().sort((a, b) => String(a.date).localeCompare(String(b.date)));
+    let filtered = getActiveEvents().slice().sort((a, b) => String(a.date).localeCompare(String(b.date)));
     if (selectedDay) {
       filtered = filtered.filter(ev => ev.date === selectedDay);
     } else if (selectedMonthKey && selectedMonthKey !== 'all') {
@@ -1022,7 +1056,11 @@
     showAuth('');
   });
   $('#cal-prev').addEventListener('click', () => {
-    calDate = new Date(calDate.getFullYear(), calDate.getMonth() - 1, 1);
+    const minYm = getCurrentMonthKey();
+    const prev = new Date(calDate.getFullYear(), calDate.getMonth() - 1, 1);
+    const prevYm = prev.getFullYear() + '-' + String(prev.getMonth() + 1).padStart(2, '0');
+    if (prevYm < minYm) return;
+    calDate = prev;
     renderCalendar();
   });
   $('#cal-next').addEventListener('click', () => {

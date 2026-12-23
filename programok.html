@@ -40,7 +40,7 @@
 
     .topbar {
       border-bottom: 1px solid var(--border);
-      background: rgba(11, 28, 44, 0.85);
+      background: rgba(11, 28, 44, 0.88);
       backdrop-filter: blur(10px);
       position: sticky;
       top: 0;
@@ -49,63 +49,69 @@
     .topbar-inner {
       max-width: 1080px;
       margin: 0 auto;
-      padding: 16px 24px;
+      padding: 14px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 12px;
       flex-wrap: wrap;
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       text-decoration: none;
+      min-width: 0;
     }
     .brand img {
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       object-fit: cover;
       border: 2px solid rgba(126, 200, 227, 0.45);
+      flex-shrink: 0;
     }
     .brand-title {
       font-family: 'Playfair Display', serif;
-      font-size: 1.15rem;
+      font-size: 1.08rem;
       color: #fff;
       line-height: 1.15;
+      white-space: nowrap;
     }
     .brand-sub {
-      font-size: 0.72rem;
-      letter-spacing: 2px;
+      font-size: 0.68rem;
+      letter-spacing: 1.8px;
       text-transform: uppercase;
       color: var(--accent);
       font-weight: 500;
+      white-space: nowrap;
     }
     .top-actions {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 8px;
       flex-wrap: wrap;
     }
     .user-badge {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--vilagos);
       background: rgba(126, 200, 227, 0.12);
       border: 1px solid var(--border);
       padding: 6px 14px;
       border-radius: 999px;
+      white-space: nowrap;
     }
     .btn-ghost {
-      padding: 8px 16px;
+      padding: 8px 14px;
       border-radius: 999px;
       border: 1px solid rgba(255, 255, 255, 0.25);
       background: transparent;
       color: #fff;
       font: inherit;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       text-decoration: none;
       cursor: pointer;
+      white-space: nowrap;
       transition: background 0.2s, border-color 0.2s;
     }
     .btn-ghost:hover {
@@ -114,9 +120,20 @@
     }
     .btn-accent-outline {
       border-color: rgba(126, 200, 227, 0.55);
-      background: rgba(126, 200, 227, 0.12);
+      background: rgba(126, 200, 227, 0.14);
       color: var(--vilagos);
       font-weight: 500;
+    }
+
+    @media (max-width: 640px) {
+      .topbar-inner {
+        padding: 12px 14px;
+        gap: 8px;
+      }
+      .brand-sub { display: none; }
+      .brand-title { font-size: 1rem; }
+      .user-badge { display: none !important; }
+      .btn-ghost { padding: 7px 12px; font-size: 0.8rem; }
     }
 
     @media (display-mode: standalone) {
@@ -133,16 +150,16 @@
     .container {
       max-width: 1080px;
       margin: 0 auto;
-      padding: 36px 24px 84px;
+      padding: 28px 18px 84px;
     }
 
     .auth-card {
       max-width: 480px;
-      margin: 36px auto;
+      margin: 28px auto;
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 22px;
-      padding: 36px 32px;
+      padding: 30px 24px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
     }
     .auth-card .eyebrow {
@@ -155,7 +172,7 @@
     }
     .auth-card h1 {
       font-family: 'Playfair Display', serif;
-      font-size: 2rem;
+      font-size: 1.95rem;
       color: #fff;
       margin-bottom: 10px;
     }
@@ -190,14 +207,14 @@
     }
     .btn-primary {
       width: 100%;
-      padding: 14px 22px;
+      padding: 13px 20px;
       border: none;
       border-radius: 999px;
       background: linear-gradient(135deg, var(--kek), var(--accent));
       color: #081826;
       font: inherit;
       font-weight: 600;
-      font-size: 1rem;
+      font-size: 0.98rem;
       cursor: pointer;
       transition: transform 0.18s, box-shadow 0.18s, opacity 0.18s;
       box-shadow: 0 10px 28px rgba(74, 144, 196, 0.28);
@@ -231,7 +248,7 @@
       justify-content: space-between;
       gap: 20px;
       flex-wrap: wrap;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
     .page-head .eyebrow {
       font-size: 0.72rem;
@@ -243,13 +260,13 @@
     }
     .page-head h1 {
       font-family: 'Playfair Display', serif;
-      font-size: clamp(2rem, 4.5vw, 3rem);
+      font-size: clamp(1.85rem, 4.5vw, 3rem);
       color: #fff;
       line-height: 1.1;
     }
     .page-head p {
       color: var(--text-muted);
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       margin-top: 6px;
     }
 
@@ -259,8 +276,8 @@
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      margin-bottom: 28px;
-      padding-bottom: 16px;
+      margin-bottom: 24px;
+      padding-bottom: 14px;
       border-bottom: 1px solid var(--border);
     }
     .month-pills {
@@ -269,14 +286,13 @@
       flex-wrap: wrap;
     }
     .pill {
-      padding: 8px 16px;
+      padding: 8px 15px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: rgba(20, 50, 77, 0.55);
       color: var(--vilagos);
       font: inherit;
-      font-size: 0.85rem;
-      font-weight: 400;
+      font-size: 0.84rem;
       cursor: pointer;
       transition: all 0.18s;
     }
@@ -310,33 +326,33 @@
     .layout-grid {
       display: grid;
       grid-template-columns: 320px 1fr;
-      gap: 28px;
+      gap: 24px;
       align-items: start;
     }
     @media (max-width: 900px) {
-      .layout-grid { grid-template-columns: 1fr; }
+      .layout-grid { grid-template-columns: 1fr; gap: 18px; }
     }
 
     .cal-panel {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 20px;
+      padding: 18px;
       position: sticky;
-      top: 86px;
+      top: 82px;
     }
     @media (max-width: 900px) {
-      .cal-panel { position: static; }
+      .cal-panel { position: static; padding: 16px; }
     }
     .cal-nav {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .cal-nav strong {
       font-family: 'Playfair Display', serif;
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       color: #fff;
     }
     .cal-nav button {
@@ -368,7 +384,7 @@
       font-size: 0.7rem;
       text-transform: uppercase;
       color: var(--text-muted);
-      padding: 4px 0 8px;
+      padding: 4px 0 6px;
       letter-spacing: 0.5px;
     }
     .cal-day {
@@ -378,7 +394,7 @@
       background: transparent;
       color: var(--text-main);
       font: inherit;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       cursor: pointer;
       position: relative;
       display: flex;
@@ -411,7 +427,7 @@
     }
     .cal-day.sel::after { background: #081826; }
     .cal-hint {
-      margin-top: 14px;
+      margin-top: 12px;
       font-size: 0.78rem;
       color: var(--text-muted);
       line-height: 1.45;
@@ -420,7 +436,7 @@
     .event-feed {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
     .ev-row {
       display: grid;
@@ -446,8 +462,8 @@
     @media (max-width: 680px) {
       .ev-row {
         grid-template-columns: 1fr;
-        gap: 12px;
-        padding: 16px;
+        gap: 10px;
+        padding: 15px;
       }
     }
 
@@ -463,7 +479,7 @@
         border-right: none;
         border-bottom: 1px solid var(--border);
         padding-right: 0;
-        padding-bottom: 10px;
+        padding-bottom: 8px;
         flex-direction: row;
         align-items: baseline;
         justify-content: flex-start;
@@ -479,7 +495,7 @@
     }
     .ev-daynum {
       font-family: 'Playfair Display', serif;
-      font-size: 1.9rem;
+      font-size: 1.85rem;
       font-weight: 700;
       color: #fff;
       line-height: 1.05;
@@ -492,7 +508,7 @@
 
     .ev-main h3 {
       font-family: 'Playfair Display', serif;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       color: #fff;
       margin-bottom: 6px;
       line-height: 1.25;
@@ -501,10 +517,10 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       font-size: 0.84rem;
       color: var(--vilagos);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
     .ev-toggle-hint {
       font-size: 0.78rem;
@@ -557,6 +573,7 @@
       .ev-actions {
         align-items: stretch;
         min-width: 0;
+        padding-top: 4px;
       }
     }
     .btn-reg {
@@ -577,6 +594,7 @@
     .badge-done {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
       padding: 8px 14px;
       border-radius: 999px;
@@ -604,22 +622,25 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(5, 14, 23, 0.78);
+      background: rgba(5, 14, 23, 0.82);
       backdrop-filter: blur(6px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 16px;
       z-index: 100;
+      overflow-y: auto;
     }
     .modal-backdrop.open { display: flex; }
     .modal-card {
       width: 100%;
-      max-width: 400px;
+      max-width: 390px;
+      max-height: 92dvh;
+      overflow-y: auto;
       background: var(--bg-card);
       border: 1px solid rgba(126, 200, 227, 0.32);
       border-radius: 22px;
-      padding: 28px 24px;
+      padding: 24px 20px;
       text-align: center;
       box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
     }
@@ -633,26 +654,29 @@
     }
     .modal-name {
       font-family: 'Playfair Display', serif;
-      font-size: 1.65rem;
+      font-size: clamp(1.35rem, 5vw, 1.65rem);
       color: #fff;
       line-height: 1.2;
+      word-break: break-word;
     }
     .modal-code {
       margin-top: 6px;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       font-weight: 600;
       color: var(--accent);
-      letter-spacing: 1px;
+      letter-spacing: 0.8px;
+      word-break: break-word;
     }
     .modal-email {
       font-size: 0.84rem;
       color: var(--text-muted);
       margin-top: 2px;
+      word-break: break-word;
     }
     .qr-box {
-      margin: 20px auto 14px;
-      width: 224px;
-      height: 224px;
+      margin: 16px auto 12px;
+      width: clamp(184px, 58vw, 224px);
+      height: clamp(184px, 58vw, 224px);
       padding: 12px;
       background: #ffffff;
       border-radius: 16px;
@@ -662,14 +686,17 @@
     }
     .qr-box img,
     .qr-box canvas {
-      width: 200px !important;
-      height: 200px !important;
+      width: 100% !important;
+      height: 100% !important;
+      max-width: 200px;
+      max-height: 200px;
       display: block;
     }
     .modal-note {
       font-size: 0.8rem;
       color: var(--text-muted);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
+      line-height: 1.45;
     }
 
     [hidden] { display: none !important; }

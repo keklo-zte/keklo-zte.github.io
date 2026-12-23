@@ -27,6 +27,16 @@
     html { scroll-behavior: smooth; }
     body { font-family: 'Inter', sans-serif; background: var(--feher); color: var(--sotet); font-weight: 300; }
 
+    /* Telepített app (standalone) módban rejtett elemek */
+    @media (display-mode: standalone) {
+      #download-app-btn {
+        display: none !important;
+      }
+    }
+    body.is-standalone #download-app-btn {
+      display: none !important;
+    }
+
     /* Jobb felső sarokban lévő látogatószámláló */
     .visit-counter {
       position: fixed;
@@ -118,26 +128,26 @@
   <p class="tagline">Szürrealista házi művház. Szervezett programok, szervezetlen nyitvatartás.</p>
   <div class="hero-btns">
     <a href="#tagfelvetel" class="btn-primary">🐴 Csatlakozz hozzánk</a>
-    <a href="programok.html" target="_blank" rel="noopener noreferrer" id="programok-btn" class="btn-outline">🎪 Programok</a>
-    <a href="https://4fund.com/hu/99gv34" target="_blank" class="btn-outline">🦄 Adományozok</a>
+    <a href="programok.html" id="programok-btn" class="btn-outline">🎪 Programok</a>
+    <a href="https://4fund.com/hu/99gv34" target="_blank" rel="noopener noreferrer" class="btn-outline">🦄 Adományozok</a>
     <button type="button" id="download-app-btn" class="btn-outline">📲 Applikáció letöltése</button>
     <button type="button" id="push-btn" class="btn-outline">🔔 Értesítések</button>
     <a href="#rolunk" class="btn-outline">Tudj meg többet</a>
   </div>
   <div class="social-bar">
-    <a href="https://www.facebook.com/keklomaganmuvhaz" target="_blank" title="Facebook">
+    <a href="https://www.facebook.com/keklomaganmuvhaz" target="_blank" rel="noopener noreferrer" title="Facebook">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
         <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
       </svg>
     </a>
-    <a href="https://www.instagram.com/kek_lo_budapest/" target="_blank" title="Instagram">
+    <a href="https://www.instagram.com/kek_lo_budapest/" target="_blank" rel="noopener noreferrer" title="Instagram">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
         <circle cx="12" cy="12" r="4"/>
         <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
       </svg>
     </a>
-    <a href="https://www.facebook.com/keklomaganmuvhaz/events" target="_blank" title="Események">
+    <a href="https://www.facebook.com/keklomaganmuvhaz/events" target="_blank" rel="noopener noreferrer" title="Események">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
         <line x1="16" y1="2" x2="16" y2="6"/>
@@ -155,7 +165,7 @@
   <p style="max-width:600px; margin:0 auto 16px;">Mindannyiunk kedvenc pacija miközben a carrarai márványt vágta az új vizesblokkhoz, váratlanul eltemette a felújítás több- új, lopakodó költsége.</p>
   <p style="max-width:600px; margin:0 auto 16px;">Itt a lehetőség, hogy lelked egy darabja után, most verítéked gyümölcsét is felajánlhasd az igaz hősök útjára lépendő!</p>
   <p style="max-width:600px; margin:0 auto 32px;">Kevésbé költőien: nem várt módon kurvára megnőtt a felújítás költsége és sajnos nem tudunk csak a lelkünkkel fizetni érte. Ha bárki be tud szállni a közösbe, hálánk örökké üldözni fogja!</p>
-  <a href="https://4fund.com/hu/99gv34" target="_blank" class="btn-primary" style="background:linear-gradient(135deg,#1a3d5c,#4a90c4);color:white;font-size:1.1rem;padding:16px 40px;">🦄 Adományozok!</a>
+  <a href="https://4fund.com/hu/99gv34" target="_blank" rel="noopener noreferrer" class="btn-primary" style="background:linear-gradient(135deg,#1a3d5c,#4a90c4);color:white;font-size:1.1rem;padding:16px 40px;">🦄 Adományozok!</a>
   <p style="margin-top:16px;font-size:0.85rem;color:#5a6e7f;">&lt;33🦄</p>
 </section>
 
@@ -191,7 +201,7 @@
   <h2>Legyél te is tagunk!</h2>
   <p>A tagfelvétel online, néhány perc alatt intézhető. Töltsd ki az űrlapot, és az elnök 30 napon belül értesít a döntésről.</p>
   <br>
-  <a href="https://forms.gle/Vyf7BvmNMbBAo3Qo6" class="btn-primary" target="_blank">📋 Tagfelvételi űrlap kitöltése</a>
+  <a href="https://forms.gle/Vyf7BvmNMbBAo3Qo6" class="btn-primary" target="_blank" rel="noopener noreferrer">📋 Tagfelvételi űrlap kitöltése</a>
   <p style="margin-top: 24px; font-size: 0.85rem; color: rgba(168,212,240,0.7);">Nincs tagdíj. Csak az egyesület céljaival való azonosulás szükséges.</p>
 </div>
 
@@ -202,7 +212,7 @@
   <p>Az egyesület működésével kapcsolatos dokumentumok az átláthatóság jegyében itt érhetők el.</p>
   <ul class="doc-list">
     <li>
-      <a href="alapszabaly.pdf" target="_blank">
+      <a href="alapszabaly.pdf" target="_blank" rel="noopener noreferrer">
         <div class="doc-icon">📄</div>
         <span>Alapszabály</span>
         <span class="doc-arrow">→</span>
@@ -237,7 +247,7 @@
     <p>Az adatok a tagsági jogviszony fennállásáig, megszűnés után a jogszabályokban előírt megőrzési idő figyelembevételével kerülnek tárolásra, ezt követően törlésre vagy anonimizálásra kerülnek.</p>
     <h3>Érintetti jogok</h3>
     <p>Az érintett jogosult tájékoztatást kérni, helyesbítést kérni, törlést kérni (jogszabályi korlátokkal), adatkezelés korlátozását kérni, valamint jogorvoslattal élni a NAIH-nál.</p>
-    <p>NAIH: <a href="https://www.naih.hu" target="_blank">www.naih.hu</a> — 1055 Budapest, Falk Miksa utca 9–11.</p>
+    <p>NAIH: <a href="https://www.naih.hu" target="_blank" rel="noopener noreferrer">www.naih.hu</a> — 1055 Budapest, Falk Miksa utca 9–11.</p>
     <h3>Belépési szabályzat</h3>
     <p>A digitális tagkártya és QR kód kizárólag személyazonosság igazolásával együtt jogosít fel az egyesületi rendezvényekre való belépésre.</p>
   </div>
@@ -291,12 +301,19 @@
   const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
   const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
 
+  if (isStandalone) {
+    document.body.classList.add('is-standalone');
+  }
+
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
     deferredPrompt = e;
   });
 
   if (downloadBtn) {
+    if (isStandalone) {
+      downloadBtn.style.display = 'none';
+    }
     downloadBtn.addEventListener('click', async () => {
       if (isStandalone) {
         alert('A BlueHorse / Kék Ló app már telepítve van erre az eszközre.');

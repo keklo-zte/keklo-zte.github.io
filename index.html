@@ -36,12 +36,12 @@
                   linear-gradient(180deg, var(--bg-deep) 0%, #0e2438 100%);
       color: var(--text-main);
       min-height: 100dvh;
-      padding: calc(18px + var(--safe-top)) 16px calc(40px + var(--safe-bottom));
-      line-height: 1.65;
+      padding: calc(18px + var(--safe-top)) 16px calc(36px + var(--safe-bottom));
+      line-height: 1.6;
     }
 
     .wrap {
-      max-width: 960px;
+      max-width: 760px;
       margin: 0 auto;
     }
 
@@ -50,7 +50,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding-bottom: 14px;
+      padding-bottom: 16px;
       border-bottom: 1px solid var(--border);
       margin-bottom: 24px;
     }
@@ -93,13 +93,14 @@
       font-size: 0.84rem;
       font-weight: 500;
       white-space: nowrap;
+      user-select: none;
     }
 
     .hero {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 24px;
-      padding: 36px 24px;
+      padding: 32px 24px;
       text-align: center;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
     }
@@ -113,17 +114,18 @@
     }
     .hero h1 {
       font-family: 'Playfair Display', serif;
-      font-size: clamp(2rem, 6vw, 3.2rem);
+      font-size: clamp(2rem, 6vw, 3.1rem);
       color: #fff;
       line-height: 1.1;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .hero p {
       color: var(--text-muted);
-      max-width: 580px;
+      max-width: 520px;
       margin: 0 auto 24px;
-      font-size: 1rem;
+      font-size: 0.98rem;
     }
+
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
@@ -131,17 +133,21 @@
       gap: 10px;
     }
     .btn-primary {
-      padding: 12px 22px;
+      padding: 12px 20px;
       border-radius: 999px;
       border: none;
       background: linear-gradient(135deg, var(--kek), var(--accent));
       color: #081826;
       font: inherit;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 600;
       text-decoration: none;
       cursor: pointer;
+      user-select: none;
+      transition: transform 0.14s, opacity 0.15s;
     }
+    .btn-primary:active { transform: scale(0.97); }
+
     .btn-tab {
       padding: 12px 18px;
       border-radius: 999px;
@@ -149,9 +155,15 @@
       background: rgba(9, 23, 36, 0.55);
       color: var(--vilagos);
       font: inherit;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 500;
       cursor: pointer;
+      user-select: none;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
+    }
+    .btn-tab:hover {
+      border-color: var(--accent);
+      background: rgba(74, 144, 196, 0.2);
     }
     .btn-tab[aria-expanded="true"] {
       background: var(--accent);
@@ -160,43 +172,59 @@
       font-weight: 600;
     }
 
-    /* Hero alatti szekció-tároló: a weboldal eredeti szekcióit tartja */
-    .section-stage {
-      margin-top: 20px;
+    /* Hero alatti lenyitható szekció */
+    .drawer-slot {
+      margin-top: 16px;
     }
-    .site-section {
+    .drawer-panel {
       background: var(--bg-card);
       border: 1px solid rgba(126, 200, 227, 0.32);
-      border-radius: 22px;
-      padding: 28px 24px;
-      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.25);
+      border-radius: 20px;
+      padding: 22px;
+      animation: panelIn 0.2s ease;
     }
-    .section-bar {
+    @keyframes panelIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .drawer-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 16px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
+      margin-bottom: 10px;
     }
-    .section-bar h2 {
+    .drawer-head h2 {
       font-family: 'Playfair Display', serif;
-      font-size: 1.6rem;
+      font-size: 1.45rem;
       color: #fff;
     }
-    .section-close {
-      padding: 6px 13px;
-      border-radius: 999px;
+    .drawer-close {
       border: 1px solid var(--border);
-      background: rgba(9, 23, 36, 0.65);
+      background: rgba(9, 23, 36, 0.6);
       color: var(--vilagos);
+      border-radius: 999px;
+      padding: 5px 12px;
       font: inherit;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       cursor: pointer;
     }
-    .section-body {
+    .drawer-panel p {
       color: var(--vilagos);
+      font-size: 0.94rem;
+      margin-bottom: 12px;
+    }
+    .drawer-list {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    .drawer-list li::before {
+      content: "• ";
+      color: var(--accent);
+      font-weight: 700;
     }
 
     @media (display-mode: standalone) {
@@ -223,63 +251,51 @@
       <a class="btn-ghost" href="programok.html">Programok</a>
     </header>
 
-    <section class="hero" id="hero">
+    <section class="hero">
       <div class="eyebrow">Zeneterápia · Közösség · Események</div>
       <h1>Kék Ló Zeneterápiás Egyesület</h1>
-      <p>Közös alkalmak, műhelyek és tagi programnaptár egy helyen.</p>
+      <p>Közös alkalmak, műhelyek és tagi programnaptár egy helyen. Válassz a lenti gombok közül, és a hozzá tartozó rész itt nyílik ki alatta.</p>
       <div class="hero-actions">
         <a class="btn-primary" href="programok.html">Belépés a programokhoz</a>
-        <button class="btn-tab" type="button" data-target="rolunk" aria-expanded="false">Rólunk</button>
-        <button class="btn-tab" type="button" data-target="tagok" aria-expanded="false">Tagság</button>
-        <button class="btn-tab" type="button" data-target="kapcsolat" aria-expanded="false">Kapcsolat</button>
-        <button class="btn-tab standalone-hide" id="download-app-btn" type="button" data-target="telepites" aria-expanded="false">App letöltése</button>
+        <button class="btn-tab" type="button" data-panel="about" aria-expanded="false">Rólunk</button>
+        <button class="btn-tab" type="button" data-panel="membership" aria-expanded="false">Tagság</button>
+        <button class="btn-tab standalone-hide" id="download-app-btn" type="button" data-panel="install" aria-expanded="false">App telepítése</button>
       </div>
     </section>
 
-    <div class="section-stage" id="section-stage" hidden>
-      <!-- Ide másold be a meglévő weboldalad Rólunk szekciójának belső HTML-jét -->
-      <section class="site-section" id="sec-rolunk" hidden>
-        <div class="section-bar">
+    <div class="drawer-slot" id="drawer-slot" hidden>
+      <article class="drawer-panel" id="panel-about" hidden>
+        <div class="drawer-head">
           <h2>Rólunk</h2>
-          <button class="section-close" type="button" data-close>Bezárás ✕</button>
+          <button class="drawer-close" type="button" data-close>Bezárás ✕</button>
         </div>
-        <div class="section-body">
-          <!-- Weboldal Rólunk tartalma -->
-        </div>
-      </section>
+        <p>A Kék Ló Zeneterápiás Egyesület nyitott, támogató közösségi alkalmakat és tematikus zenei programokat szervez.</p>
+        <ul class="drawer-list">
+          <li>Havi programnaptár és online helyfoglalás a tagoknak</li>
+          <li>Digitális tagkártya QR-kóddal az „Adataim” menüben</li>
+        </ul>
+      </article>
 
-      <!-- Ide másold be a meglévő weboldalad Tagság szekciójának belső HTML-jét -->
-      <section class="site-section" id="sec-tagok" hidden>
-        <div class="section-bar">
+      <article class="drawer-panel" id="panel-membership" hidden>
+        <div class="drawer-head">
           <h2>Tagság</h2>
-          <button class="section-close" type="button" data-close>Bezárás ✕</button>
+          <button class="drawer-close" type="button" data-close>Bezárás ✕</button>
         </div>
-        <div class="section-body">
-          <!-- Weboldal Tagság tartalma -->
-        </div>
-      </section>
+        <p>A programokhoz regisztrált e-mail cím és tagkód szükséges. Ha még nincs kódod, töltsd ki a tagfelvételi űrlapot.</p>
+        <a class="btn-primary" href="https://forms.gle/Vyf7BvmNMbBAo3Qo6" target="_blank" rel="noopener noreferrer">Tagfelvételi űrlap megnyitása</a>
+      </article>
 
-      <!-- Ide másold be a meglévő weboldalad Kapcsolat szekciójának belső HTML-jét -->
-      <section class="site-section" id="sec-kapcsolat" hidden>
-        <div class="section-bar">
-          <h2>Kapcsolat</h2>
-          <button class="section-close" type="button" data-close>Bezárás ✕</button>
+      <article class="drawer-panel" id="panel-install" hidden>
+        <div class="drawer-head">
+          <h2>App telepítése</h2>
+          <button class="drawer-close" type="button" data-close>Bezárás ✕</button>
         </div>
-        <div class="section-body">
-          <!-- Weboldal Kapcsolat tartalma -->
-        </div>
-      </section>
-
-      <!-- Ide másold be a meglévő weboldalad Telepítés / Letöltés szekciójának belső HTML-jét -->
-      <section class="site-section" id="sec-telepites" hidden>
-        <div class="section-bar">
-          <h2>App letöltése</h2>
-          <button class="section-close" type="button" data-close>Bezárás ✕</button>
-        </div>
-        <div class="section-body">
-          <!-- Weboldal App letöltése tartalma -->
-        </div>
-      </section>
+        <p>A főképernyőre téve teljes képernyős nézetben indul, és megjegyzi a belépésed.</p>
+        <ul class="drawer-list">
+          <li>iPhone (Safari): Megosztás → Főképernyőhöz adás</li>
+          <li>Android / PC (Chrome, Brave): menü → Alkalmazás telepítése</li>
+        </ul>
+      </article>
     </div>
   </div>
 
@@ -288,40 +304,39 @@
       const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
       if (isStandalone) document.body.classList.add('is-standalone');
 
-      const stage = document.getElementById('section-stage');
-      const tabs = Array.from(document.querySelectorAll('.btn-tab[data-target]'));
-      const sections = {
-        rolunk: document.getElementById('sec-rolunk'),
-        tagok: document.getElementById('sec-tagok'),
-        kapcsolat: document.getElementById('sec-kapcsolat'),
-        telepites: document.getElementById('sec-telepites')
+      const slot = document.getElementById('drawer-slot');
+      const tabs = Array.from(document.querySelectorAll('.btn-tab[data-panel]'));
+      const panels = {
+        about: document.getElementById('panel-about'),
+        membership: document.getElementById('panel-membership'),
+        install: document.getElementById('panel-install')
       };
 
-      function closeSections() {
-        stage.hidden = true;
-        tabs.forEach(t => t.setAttribute('aria-expanded', 'false'));
-        Object.values(sections).forEach(s => { if (s) s.hidden = true; });
+      function closeAll() {
+        slot.hidden = true;
+        tabs.forEach(btn => btn.setAttribute('aria-expanded', 'false'));
+        Object.values(panels).forEach(p => { if (p) p.hidden = true; });
       }
 
-      tabs.forEach(tab => {
-        tab.addEventListener('click', () => {
-          const key = tab.dataset.target;
-          const target = sections[key];
+      tabs.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.panel;
+          const target = panels[key];
           if (!target) return;
-          const alreadyOpen = tab.getAttribute('aria-expanded') === 'true';
+          const isAlreadyOpen = btn.getAttribute('aria-expanded') === 'true';
 
-          closeSections();
-          if (alreadyOpen) return;
+          closeAll();
+          if (isAlreadyOpen) return;
 
           target.hidden = false;
-          stage.hidden = false;
-          tab.setAttribute('aria-expanded', 'true');
-          stage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          slot.hidden = false;
+          btn.setAttribute('aria-expanded', 'true');
+          slot.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         });
       });
 
       document.querySelectorAll('[data-close]').forEach(btn => {
-        btn.addEventListener('click', closeSections);
+        btn.addEventListener('click', closeAll);
       });
     })();
   </script>

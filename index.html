@@ -4,6 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Kék Ló Zeneterápiás Egyesület</title>
+
+  <!-- PWA beállítások -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1a3d5c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="BlueHorse">
+  <link rel="apple-touch-icon" href="logo.jpg">
+
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -53,7 +62,7 @@
     .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
     .btn-primary { padding: 14px 32px; background: white; color: var(--sotet); border: none; border-radius: 50px; font-size: 1rem; font-weight: 500; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 4px 20px rgba(0,0,0,0.2); display: inline-block; cursor: pointer; }
     .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,0.3); }
-    .btn-outline { padding: 14px 32px; background: transparent; color: white; border: 2px solid rgba(255,255,255,0.5); border-radius: 50px; font-size: 1rem; font-weight: 400; text-decoration: none; transition: background 0.2s, border-color 0.2s; cursor: pointer; }
+    .btn-outline { padding: 14px 32px; background: transparent; color: white; border: 2px solid rgba(255,255,255,0.5); border-radius: 50px; font-size: 1rem; font-weight: 400; text-decoration: none; transition: background 0.2s, border-color 0.2s; cursor: pointer; font-family: inherit; }
     .btn-outline:hover { background: rgba(255,255,255,0.1); border-color: white; }
     .social-bar { position: absolute; top: 32px; left: 32px; display: flex; flex-direction: column; gap: 16px; }
     .social-bar a { color: rgba(255,255,255,0.4); transition: color 0.2s; }
@@ -111,6 +120,8 @@
     <a href="#tagfelvetel" class="btn-primary">🐴 Csatlakozz hozzánk</a>
     <a href="programok.html" target="_blank" rel="noopener noreferrer" id="programok-btn" class="btn-outline">🎪 Programok</a>
     <a href="https://4fund.com/hu/99gv34" target="_blank" class="btn-outline">🦄 Adományozok</a>
+    <button type="button" id="download-app-btn" class="btn-outline">📲 Applikáció letöltése</button>
+    <button type="button" id="push-btn" class="btn-outline">🔔 Értesítések</button>
     <a href="#rolunk" class="btn-outline">Tudj meg többet</a>
   </div>
   <div class="social-bar">
@@ -264,6 +275,66 @@
       }
     })
     .catch(() => {});
+})();
+</script>
+
+<!-- PWA és OneSignal -->
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+(function () {
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./service-worker.js').catch(() => {});
+  }
+
+  let deferredPrompt = null;
+  const downloadBtn = document.getElementById('download-app-btn');
+  const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+  });
+
+  if (downloadBtn) {
+    downloadBtn.addEventListener('click', async () => {
+      if (isStandalone) {
+        alert('A BlueHorse / Kék Ló app már telepítve van erre az eszközre.');
+        return;
+      }
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+      } else if (isIos) {
+        alert('iPhone-on: nyisd meg Safariban, nyomd meg a Megosztás gombot, majd válaszd a „Főképernyőhöz adás” opciót.');
+      } else {
+        alert('Androidon / asztali Chrome-ban: nyisd meg a böngésző menüjét, és válaszd az „Alkalmazás telepítése” vagy „Főképernyőhöz adás” opciót.');
+      }
+    });
+  }
+
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  OneSignalDeferred.push(async function (OneSignal) {
+    await OneSignal.init({
+      appId: 'c35729f0-3b5c-49d1-ba82-a65cadbe31b0'
+    });
+
+    const pushBtn = document.getElementById('push-btn');
+    if (pushBtn) {
+      if (OneSignal.Notifications && OneSignal.Notifications.permission) {
+        pushBtn.textContent = '✓ Értesítések bekapcsolva';
+      }
+      pushBtn.addEventListener('click', async () => {
+        try {
+          await OneSignal.Notifications.requestPermission();
+          if (OneSignal.Notifications && OneSignal.Notifications.permission) {
+            pushBtn.textContent = '✓ Értesítések bekapcsolva';
+          }
+        } catch (err) {}
+      });
+    }
+  });
 })();
 </script>
 

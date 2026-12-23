@@ -2,7 +2,10 @@
 <html lang="hu">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1c2c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>Programok · Kék Ló Zeneterápiás Egyesület</title>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
@@ -21,9 +24,16 @@
       --border: rgba(126, 200, 227, 0.16);
       --ok: #4cd488;
       --err: #ff7a70;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
 
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
     html { scroll-behavior: smooth; }
 
     body {
@@ -31,9 +41,10 @@
       background: radial-gradient(circle at 80% 0%, rgba(74, 144, 196, 0.22) 0%, transparent 45%),
                   linear-gradient(180deg, var(--bg-deep) 0%, #0e2438 100%);
       color: var(--text-main);
-      min-height: 100vh;
+      min-height: 100dvh;
       font-weight: 300;
       line-height: 1.6;
+      padding-bottom: var(--safe-bottom);
     }
 
     a { color: inherit; }
@@ -41,10 +52,11 @@
     .topbar {
       border-bottom: 1px solid var(--border);
       background: rgba(11, 28, 44, 0.94);
-      backdrop-filter: blur(10px);
+      backdrop-filter: blur(12px);
       position: sticky;
       top: 0;
       z-index: 40;
+      padding-top: var(--safe-top);
     }
     .topbar-inner {
       max-width: 1080px;
@@ -63,6 +75,7 @@
       text-decoration: none;
       min-width: 0;
       flex-shrink: 1;
+      user-select: none;
     }
     .brand img {
       width: 36px;
@@ -118,6 +131,7 @@
       text-decoration: none;
       cursor: pointer;
       white-space: nowrap;
+      user-select: none;
       transition: background 0.2s, border-color 0.2s;
     }
     .btn-ghost:hover {
@@ -133,7 +147,9 @@
 
     @media (max-width: 640px) {
       .topbar-inner { padding: 10px 12px; gap: 8px; }
-      .user-badge { display: none !important; }
+      .user-badge,
+      .top-actions #mydata-btn,
+      .top-actions #logout-btn { display: none !important; }
       .brand-title { font-size: 0.96rem; }
       .brand-sub { font-size: 0.56rem; letter-spacing: 0.9px; }
       .btn-ghost { padding: 6px 10px; font-size: 0.78rem; }
@@ -144,16 +160,20 @@
       #download-app-btn {
         display: none !important;
       }
+      .brand { pointer-events: none; cursor: default; }
+      .topbar { background: rgba(9, 23, 36, 0.98); }
     }
     body.is-standalone .standalone-hide,
     body.is-standalone #download-app-btn {
       display: none !important;
     }
+    body.is-standalone .brand { pointer-events: none; cursor: default; }
+    body.is-standalone .topbar { background: rgba(9, 23, 36, 0.98); }
 
     .container {
       max-width: 1080px;
       margin: 0 auto;
-      padding: 26px 18px 84px;
+      padding: 24px 18px 96px;
     }
 
     .auth-card {
@@ -219,13 +239,15 @@
       font-weight: 600;
       font-size: 0.98rem;
       cursor: pointer;
-      transition: transform 0.18s, box-shadow 0.18s, opacity 0.18s;
+      user-select: none;
+      transition: transform 0.16s, box-shadow 0.18s, opacity 0.18s;
       box-shadow: 0 10px 28px rgba(74, 144, 196, 0.28);
     }
     .btn-primary:hover:not(:disabled) {
       transform: translateY(-1px);
       box-shadow: 0 14px 34px rgba(126, 200, 227, 0.35);
     }
+    .btn-primary:active:not(:disabled) { transform: scale(0.98); }
     .btn-primary:disabled { opacity: 0.55; cursor: default; }
     .msg-box {
       min-height: 1.4em;
@@ -248,7 +270,7 @@
       justify-content: space-between;
       gap: 20px;
       flex-wrap: wrap;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
     .page-head .eyebrow {
       font-size: 0.72rem;
@@ -276,7 +298,7 @@
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
       padding-bottom: 14px;
       border-bottom: 1px solid var(--border);
     }
@@ -294,12 +316,14 @@
       font: inherit;
       font-size: 0.84rem;
       cursor: pointer;
-      transition: all 0.18s;
+      user-select: none;
+      transition: all 0.16s;
     }
     .pill:hover {
       border-color: var(--accent);
       background: rgba(74, 144, 196, 0.2);
     }
+    .pill:active { transform: scale(0.97); }
     .pill.active {
       background: var(--accent);
       color: #081826;
@@ -321,6 +345,7 @@
       font: inherit;
       font-size: 0.82rem;
       cursor: pointer;
+      user-select: none;
     }
 
     .layout-grid {
@@ -335,7 +360,7 @@
 
     .cal-column {
       position: sticky;
-      top: 76px;
+      top: calc(76px + var(--safe-top));
     }
     @media (max-width: 900px) {
       .cal-column { position: static; }
@@ -366,7 +391,7 @@
       padding: 18px;
     }
     @media (max-width: 900px) {
-      .cal-panel { padding: 16px; }
+      .cal-panel { padding: 15px; border-radius: 18px; }
     }
     .cal-nav {
       display: flex;
@@ -380,14 +405,15 @@
       color: #fff;
     }
     .cal-nav button {
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       border: 1px solid var(--border);
       background: rgba(9, 23, 36, 0.65);
       color: #fff;
-      font-size: 1.1rem;
+      font-size: 1.15rem;
       cursor: pointer;
+      user-select: none;
       transition: border-color 0.2s, background 0.2s;
     }
     .cal-nav button:hover:not(:disabled) {
@@ -407,24 +433,27 @@
       color: var(--text-muted);
       padding: 4px 0 6px;
       letter-spacing: 0.5px;
+      user-select: none;
     }
     .cal-day {
       aspect-ratio: 1;
       border: 1px solid transparent;
-      border-radius: 10px;
+      border-radius: 11px;
       background: transparent;
       color: var(--text-main);
       font: inherit;
       font-size: 0.86rem;
       cursor: pointer;
+      user-select: none;
       position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      transition: background 0.15s, border-color 0.15s;
+      transition: background 0.14s, border-color 0.14s, transform 0.12s;
     }
     .cal-day:hover { background: rgba(126, 200, 227, 0.12); }
+    .cal-day:active { transform: scale(0.94); }
     .cal-day.has {
       background: rgba(74, 144, 196, 0.24);
       border-color: rgba(126, 200, 227, 0.45);
@@ -467,21 +496,21 @@
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 18px 22px;
-      transition: transform 0.18s, background 0.18s, border-color 0.18s;
+      padding: 17px 20px;
+      transition: background 0.16s, border-color 0.16s;
     }
     .ev-row.expandable { cursor: pointer; }
     .ev-row:hover {
-      transform: translateY(-2px);
       background: var(--bg-card-hover);
-      border-color: rgba(126, 200, 227, 0.35);
+      border-color: rgba(126, 200, 227, 0.32);
     }
     .ev-row.open {
       background: var(--bg-card-hover);
       border-color: rgba(126, 200, 227, 0.45);
     }
     @media (max-width: 680px) {
-      .ev-row { grid-template-columns: 1fr; gap: 10px; padding: 15px; }
+      .ev-row { grid-template-columns: 1fr; gap: 10px; padding: 14px 15px; border-radius: 16px; }
+      .ev-row:hover { transform: none; }
     }
     .ev-date {
       border-right: 1px solid var(--border);
@@ -523,7 +552,7 @@
     }
     .ev-main h3 {
       font-family: 'Playfair Display', serif;
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       color: #fff;
       margin-bottom: 6px;
       line-height: 1.25;
@@ -559,7 +588,7 @@
     .ev-collapse {
       display: grid;
       grid-template-rows: 0fr;
-      transition: grid-template-rows 0.26s ease;
+      transition: grid-template-rows 0.24s ease;
     }
     .ev-row.open .ev-collapse { grid-template-rows: 1fr; }
     .ev-collapse-inner { overflow: hidden; }
@@ -593,9 +622,10 @@
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
-      transition: transform 0.15s, opacity 0.15s;
+      user-select: none;
+      transition: transform 0.14s, opacity 0.15s;
     }
-    .btn-reg:hover:not(:disabled) { transform: translateY(-1px); }
+    .btn-reg:active:not(:disabled) { transform: scale(0.97); }
     .btn-reg:disabled { opacity: 0.6; cursor: default; }
     .badge-done {
       display: inline-flex;
@@ -620,6 +650,55 @@
       text-align: center;
       color: var(--text-muted);
     }
+
+    /* Alsó app-navigációs sáv (mobilon és standalone módban) */
+    .bottom-nav {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background: rgba(9, 23, 36, 0.96);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      padding: 8px 12px calc(8px + var(--safe-bottom));
+      gap: 8px;
+      justify-content: space-around;
+      user-select: none;
+    }
+    @media (max-width: 640px) {
+      body.is-logged-in .bottom-nav { display: flex; }
+      body.is-logged-in .container { padding-bottom: calc(88px + var(--safe-bottom)); }
+    }
+    body.is-standalone.is-logged-in .bottom-nav { display: flex; }
+    body.is-standalone.is-logged-in .container { padding-bottom: calc(88px + var(--safe-bottom)); }
+
+    .bottom-nav-btn {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 7px 8px;
+      border-radius: 14px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--vilagos);
+      font: inherit;
+      font-size: 0.75rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .bottom-nav-btn.active {
+      background: rgba(126, 200, 227, 0.14);
+      border-color: rgba(126, 200, 227, 0.35);
+      color: #fff;
+    }
+    .bottom-nav-btn.danger { color: #ffb4ae; }
+    .bottom-nav-icon { font-size: 1rem; line-height: 1; }
 
     .modal-backdrop {
       position: fixed;
@@ -775,6 +854,21 @@
   </section>
 </main>
 
+<nav class="bottom-nav" aria-label="App navigáció">
+  <button class="bottom-nav-btn active" id="nav-programs-btn" type="button">
+    <span class="bottom-nav-icon">📅</span>
+    <span>Programok</span>
+  </button>
+  <button class="bottom-nav-btn" id="nav-mydata-btn" type="button">
+    <span class="bottom-nav-icon">🪪</span>
+    <span>Adataim</span>
+  </button>
+  <button class="bottom-nav-btn danger" id="nav-logout-btn" type="button">
+    <span class="bottom-nav-icon">↪</span>
+    <span>Kilépés</span>
+  </button>
+</nav>
+
 <div class="modal-backdrop" id="mydata-modal" role="dialog" aria-modal="true" aria-labelledby="modal-name">
   <div class="modal-card">
     <div class="modal-eyebrow">Digitális tagkártya</div>
@@ -865,6 +959,7 @@
   }
 
   function showAuth(msg) {
+    document.body.classList.remove('is-logged-in');
     $('#program-view').hidden = true;
     $('#auth-view').hidden = false;
     $('#user-badge').hidden = true;
@@ -902,10 +997,23 @@
     $('#modal-email').textContent = auth.email || '';
     renderQrCode(cleanCode);
     $('#mydata-modal').classList.add('open');
+    $('#nav-mydata-btn').classList.add('active');
+    $('#nav-programs-btn').classList.remove('active');
   }
 
   function closeMyDataModal() {
     $('#mydata-modal').classList.remove('open');
+    $('#nav-mydata-btn').classList.remove('active');
+    $('#nav-programs-btn').classList.add('active');
+  }
+
+  function logout() {
+    auth = null;
+    events = [];
+    openEventIds.clear();
+    closeMyDataModal();
+    try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    showAuth('');
   }
 
   async function doLogin(email, code, silent) {
@@ -947,6 +1055,7 @@
         }
         selectedDay = '';
 
+        document.body.classList.add('is-logged-in');
         $('#auth-view').hidden = true;
         $('#program-view').hidden = false;
         $('#user-badge').hidden = window.innerWidth <= 640;
@@ -1165,18 +1274,17 @@
     if (e.key === 'Enter') doLogin($('#in-email').value.trim(), $('#in-code').value.trim(), false);
   });
   $('#mydata-btn').addEventListener('click', openMyDataModal);
+  $('#nav-mydata-btn').addEventListener('click', openMyDataModal);
+  $('#nav-programs-btn').addEventListener('click', () => {
+    closeMyDataModal();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
   $('#close-modal-btn').addEventListener('click', closeMyDataModal);
   $('#mydata-modal').addEventListener('click', e => {
     if (e.target === $('#mydata-modal')) closeMyDataModal();
   });
-  $('#logout-btn').addEventListener('click', () => {
-    auth = null;
-    events = [];
-    openEventIds.clear();
-    closeMyDataModal();
-    try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
-    showAuth('');
-  });
+  $('#logout-btn').addEventListener('click', logout);
+  $('#nav-logout-btn').addEventListener('click', logout);
   $('#cal-prev').addEventListener('click', () => {
     const prev = new Date(calDate.getFullYear(), calDate.getMonth() - 1, 1);
     if (prev.getFullYear() + '-' + String(prev.getMonth() + 1).padStart(2, '0') < getCurrentMonthKey()) return;

@@ -29,11 +29,13 @@
 
     /* Telepített app (standalone) módban rejtett elemek */
     @media (display-mode: standalone) {
-      #download-app-btn {
+      #download-app-btn,
+      #visit-counter {
         display: none !important;
       }
     }
-    body.is-standalone #download-app-btn {
+    body.is-standalone #download-app-btn,
+    body.is-standalone #visit-counter {
       display: none !important;
     }
 
@@ -263,6 +265,9 @@
 
 <script>
 (function () {
+  const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  if (isStandalone) return;
+
   const API = 'https://script.google.com/macros/s/AKfycbycPiWxghpoeQ4NwxspZpAoHrLLK6S-goopgAWq81oS0VvJmPl3FeyWK8kmbOWxFjot/exec';
   const SESSION_KEY = 'keklo_visited_session_v1';
   const elCount = document.getElementById('visit-count');

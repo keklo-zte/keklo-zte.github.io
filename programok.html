@@ -40,7 +40,7 @@
 
     .topbar {
       border-bottom: 1px solid var(--border);
-      background: rgba(11, 28, 44, 0.88);
+      background: rgba(11, 28, 44, 0.94);
       backdrop-filter: blur(10px);
       position: sticky;
       top: 0;
@@ -49,12 +49,12 @@
     .topbar-inner {
       max-width: 1080px;
       margin: 0 auto;
-      padding: 14px 20px;
+      padding: 12px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
+      gap: 10px;
+      flex-wrap: nowrap;
     }
     .brand {
       display: flex;
@@ -62,10 +62,11 @@
       gap: 10px;
       text-decoration: none;
       min-width: 0;
+      flex-shrink: 1;
     }
     .brand img {
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       object-fit: cover;
       border: 2px solid rgba(126, 200, 227, 0.45);
@@ -73,42 +74,47 @@
     }
     .brand-title {
       font-family: 'Playfair Display', serif;
-      font-size: 1.08rem;
+      font-size: 1.05rem;
       color: #fff;
       line-height: 1.15;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .brand-sub {
       font-size: 0.68rem;
-      letter-spacing: 1.8px;
+      letter-spacing: 1.6px;
       text-transform: uppercase;
       color: var(--accent);
       font-weight: 500;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .top-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
+      gap: 6px;
+      flex-wrap: nowrap;
+      flex-shrink: 0;
     }
     .user-badge {
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       color: var(--vilagos);
       background: rgba(126, 200, 227, 0.12);
       border: 1px solid var(--border);
-      padding: 6px 14px;
+      padding: 6px 12px;
       border-radius: 999px;
       white-space: nowrap;
     }
     .btn-ghost {
-      padding: 8px 14px;
+      padding: 7px 12px;
       border-radius: 999px;
       border: 1px solid rgba(255, 255, 255, 0.25);
       background: transparent;
       color: #fff;
       font: inherit;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       text-decoration: none;
       cursor: pointer;
       white-space: nowrap;
@@ -126,14 +132,11 @@
     }
 
     @media (max-width: 640px) {
-      .topbar-inner {
-        padding: 12px 14px;
-        gap: 8px;
-      }
-      .brand-sub { display: none; }
-      .brand-title { font-size: 1rem; }
+      .topbar-inner { padding: 10px 12px; gap: 8px; }
       .user-badge { display: none !important; }
-      .btn-ghost { padding: 7px 12px; font-size: 0.8rem; }
+      .brand-title { font-size: 0.96rem; }
+      .brand-sub { font-size: 0.56rem; letter-spacing: 0.9px; }
+      .btn-ghost { padding: 6px 10px; font-size: 0.78rem; }
     }
 
     @media (display-mode: standalone) {
@@ -150,7 +153,7 @@
     .container {
       max-width: 1080px;
       margin: 0 auto;
-      padding: 28px 18px 84px;
+      padding: 26px 18px 84px;
     }
 
     .auth-card {
@@ -223,10 +226,7 @@
       transform: translateY(-1px);
       box-shadow: 0 14px 34px rgba(126, 200, 227, 0.35);
     }
-    .btn-primary:disabled {
-      opacity: 0.55;
-      cursor: default;
-    }
+    .btn-primary:disabled { opacity: 0.55; cursor: default; }
     .msg-box {
       min-height: 1.4em;
       font-size: 0.9rem;
@@ -333,16 +333,40 @@
       .layout-grid { grid-template-columns: 1fr; gap: 18px; }
     }
 
+    .cal-column {
+      position: sticky;
+      top: 76px;
+    }
+    @media (max-width: 900px) {
+      .cal-column { position: static; }
+    }
+    .cal-heading {
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .cal-heading .eyebrow {
+      font-size: 0.7rem;
+      letter-spacing: 2.8px;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+    .cal-heading h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.7rem;
+      color: #fff;
+      line-height: 1.15;
+    }
+
     .cal-panel {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 18px;
-      position: sticky;
-      top: 82px;
     }
     @media (max-width: 900px) {
-      .cal-panel { position: static; padding: 16px; }
+      .cal-panel { padding: 16px; }
     }
     .cal-nav {
       display: flex;
@@ -370,10 +394,7 @@
       border-color: var(--accent);
       background: rgba(74, 144, 196, 0.22);
     }
-    .cal-nav button:disabled {
-      opacity: 0.35;
-      cursor: default;
-    }
+    .cal-nav button:disabled { opacity: 0.35; cursor: default; }
     .cal-grid {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
@@ -460,13 +481,8 @@
       border-color: rgba(126, 200, 227, 0.45);
     }
     @media (max-width: 680px) {
-      .ev-row {
-        grid-template-columns: 1fr;
-        gap: 10px;
-        padding: 15px;
-      }
+      .ev-row { grid-template-columns: 1fr; gap: 10px; padding: 15px; }
     }
-
     .ev-date {
       border-right: 1px solid var(--border);
       padding-right: 16px;
@@ -505,7 +521,6 @@
       color: var(--text-muted);
       text-transform: lowercase;
     }
-
     .ev-main h3 {
       font-family: 'Playfair Display', serif;
       font-size: 1.2rem;
@@ -540,11 +555,7 @@
       border-bottom: 1px dashed rgba(126, 200, 227, 0.45);
       padding-bottom: 1px;
     }
-    .ev-link:hover {
-      color: #fff;
-      border-bottom-style: solid;
-    }
-
+    .ev-link:hover { color: #fff; border-bottom-style: solid; }
     .ev-collapse {
       display: grid;
       grid-template-rows: 0fr;
@@ -561,7 +572,6 @@
       line-height: 1.65;
       white-space: pre-line;
     }
-
     .ev-actions {
       display: flex;
       flex-direction: column;
@@ -570,11 +580,7 @@
       min-width: 148px;
     }
     @media (max-width: 680px) {
-      .ev-actions {
-        align-items: stretch;
-        min-width: 0;
-        padding-top: 4px;
-      }
+      .ev-actions { align-items: stretch; min-width: 0; padding-top: 4px; }
     }
     .btn-reg {
       padding: 10px 18px;
@@ -605,11 +611,7 @@
       font-weight: 500;
       white-space: nowrap;
     }
-    .badge-full {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-    }
-
+    .badge-full { font-size: 0.82rem; color: var(--text-muted); }
     .empty-state {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -684,8 +686,7 @@
       align-items: center;
       justify-content: center;
     }
-    .qr-box img,
-    .qr-box canvas {
+    .qr-box img, .qr-box canvas {
       width: 100% !important;
       height: 100% !important;
       max-width: 200px;
@@ -709,7 +710,7 @@
     <a class="brand" href="index.html">
       <img src="logo.jpg" alt="Kék Ló logó">
       <div>
-        <div class="brand-title">Kék Ló Programok</div>
+        <div class="brand-title">Kék Ló</div>
         <div class="brand-sub">Zeneterápiás Egyesület</div>
       </div>
     </a>
@@ -727,16 +728,12 @@
     <div class="eyebrow">Tagi belépés</div>
     <h1>Programnaptár</h1>
     <p>Add meg a regisztrált e-mail címed és a tagkódod az aktuális programok megtekintéséhez és a regisztrációhoz.</p>
-
     <label class="field-label" for="in-email">E-mail cím</label>
     <input class="input-dark" id="in-email" type="email" placeholder="nev@pelda.hu" autocomplete="email">
-
     <label class="field-label" for="in-code">Tagkód</label>
     <input class="input-dark" id="in-code" type="text" placeholder="pl. KLZ-2026-1" autocomplete="off" autocapitalize="characters">
-
     <div class="msg-box" id="auth-msg"></div>
     <button class="btn-primary" id="login-btn" type="button">Belépés a programokhoz</button>
-
     <div class="auth-foot">
       Még nincs tagkódod? <a id="form-link" href="https://forms.gle/Vyf7BvmNMbBAo3Qo6" target="_blank" rel="noopener noreferrer">Töltsd ki a tagfelvételi űrlapot</a>.
     </div>
@@ -746,31 +743,33 @@
     <div class="page-head">
       <div>
         <div class="eyebrow">Havi műsor &amp; regisztráció</div>
-        <h1 id="welcome-title">Programok</h1>
+        <h1 id="welcome-title">Szia!</h1>
         <p id="welcome-sub">Kattints egy napra a naptárban a szűréshez, vagy kattints a részletes programkártyára a leírás lenyitásához.</p>
       </div>
     </div>
-
     <div class="filter-bar">
       <div class="month-pills" id="month-pills"></div>
       <div class="filter-right">
         <button class="day-clear" id="clear-day-btn" type="button" hidden>✕ Nap-szűrő törlése</button>
       </div>
     </div>
-
     <div class="msg-box ok" id="top-notice"></div>
-
     <div class="layout-grid">
-      <aside class="cal-panel">
-        <div class="cal-nav">
-          <button id="cal-prev" type="button" aria-label="Előző hónap">‹</button>
-          <strong id="cal-label"></strong>
-          <button id="cal-next" type="button" aria-label="Következő hónap">›</button>
+      <div class="cal-column">
+        <div class="cal-heading">
+          <div class="eyebrow">Naptár</div>
+          <h2>Programok</h2>
         </div>
-        <div class="cal-grid" id="cal-grid"></div>
-        <div class="cal-hint">A kiemelt, pöttyös napokon van meghirdetett program. Kattints egy napra az aznapi eseményekhez.</div>
-      </aside>
-
+        <aside class="cal-panel">
+          <div class="cal-nav">
+            <button id="cal-prev" type="button" aria-label="Előző hónap">‹</button>
+            <strong id="cal-label"></strong>
+            <button id="cal-next" type="button" aria-label="Következő hónap">›</button>
+          </div>
+          <div class="cal-grid" id="cal-grid"></div>
+          <div class="cal-hint">A kiemelt, pöttyös napokon van meghirdetett program. Kattints egy napra az aznapi eseményekhez.</div>
+        </aside>
+      </div>
       <div class="event-feed" id="event-feed"></div>
     </div>
   </section>
@@ -794,12 +793,8 @@
   const FORM = 'https://forms.gle/Vyf7BvmNMbBAo3Qo6';
   const STORAGE_KEY = 'keklo_program_auth_v1';
 
-  const isStandalone =
-    window.matchMedia('(display-mode: standalone)').matches ||
-    window.navigator.standalone === true;
-  if (isStandalone) {
-    document.body.classList.add('is-standalone');
-  }
+  const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  if (isStandalone) document.body.classList.add('is-standalone');
 
   const HONAPOK = [
     'Január','Február','Március','Április','Május','Június',
@@ -938,20 +933,14 @@
         const activeEvs = getActiveEvents();
         const now = new Date();
         const currentYm = getCurrentMonthKey();
-        const hasCurrent = activeEvs.some(e => formatDateParts(e.date).ym === currentYm);
-        if (hasCurrent) {
+        if (activeEvs.some(e => formatDateParts(e.date).ym === currentYm)) {
           selectedMonthKey = currentYm;
           calDate = new Date(now.getFullYear(), now.getMonth(), 1);
         } else if (activeEvs.length) {
-          const sortedActive = activeEvs.slice().sort((a, b) => String(a.date).localeCompare(String(b.date)));
-          const firstParts = String(sortedActive[0].date || '').split('-').map(Number);
-          if (firstParts.length === 3 && !firstParts.some(isNaN)) {
-            selectedMonthKey = firstParts[0] + '-' + String(firstParts[1]).padStart(2, '0');
-            calDate = new Date(firstParts[0], firstParts[1] - 1, 1);
-          } else {
-            selectedMonthKey = 'all';
-            calDate = new Date(now.getFullYear(), now.getMonth(), 1);
-          }
+          const sorted = activeEvs.slice().sort((a, b) => String(a.date).localeCompare(String(b.date)));
+          const fp = String(sorted[0].date || '').split('-').map(Number);
+          selectedMonthKey = fp.length === 3 ? fp[0] + '-' + String(fp[1]).padStart(2, '0') : 'all';
+          calDate = fp.length === 3 ? new Date(fp[0], fp[1] - 1, 1) : new Date(now.getFullYear(), now.getMonth(), 1);
         } else {
           selectedMonthKey = 'all';
           calDate = new Date(now.getFullYear(), now.getMonth(), 1);
@@ -960,7 +949,7 @@
 
         $('#auth-view').hidden = true;
         $('#program-view').hidden = false;
-        $('#user-badge').hidden = false;
+        $('#user-badge').hidden = window.innerWidth <= 640;
         $('#mydata-btn').hidden = false;
         $('#logout-btn').hidden = false;
         $('#user-badge').textContent = r.name + ' · ' + cleanCode.toUpperCase();
@@ -973,7 +962,7 @@
       if (!silent) {
         showAuth(r.error === 'locked'
           ? 'Túl sok sikertelen próbálkozás. Próbáld újra 15 perc múlva.'
-          : 'Hibás e-mail vagy tagkód (vagy a tagság még nincs elfogadva). <a href="' + FORM + '" target="_blank" rel="noopener noreferrer">Regisztrálj itt!</a>');
+          : 'Hibás e-mail vagy tagkód. <a href="' + FORM + '" target="_blank" rel="noopener noreferrer">Regisztrálj itt!</a>');
       }
     } catch (e) {
       if (!silent) showAuth('Hiba történt a kapcsolódás során, próbáld újra később.');
@@ -984,22 +973,19 @@
   }
 
   function renderMonthPills() {
-    const activeEvs = getActiveEvents();
     const monthMap = new Map();
-    activeEvs.forEach(ev => {
+    getActiveEvents().forEach(ev => {
       const p = formatDateParts(ev.date);
       if (p.ym) {
         const [y, m] = p.ym.split('-').map(Number);
         monthMap.set(p.ym, y + '. ' + HONAPOK[m - 1]);
       }
     });
-
-    const sortedMonths = Array.from(monthMap.entries()).sort((a, b) => a[0].localeCompare(b[0]));
+    const sorted = Array.from(monthMap.entries()).sort((a, b) => a[0].localeCompare(b[0]));
     let html = '<button class="pill' + (selectedMonthKey === 'all' ? ' active' : '') + '" data-m="all">Összes aktuális hónap</button>';
-    sortedMonths.forEach(([ym, label]) => {
+    sorted.forEach(([ym, label]) => {
       html += '<button class="pill' + (selectedMonthKey === ym ? ' active' : '') + '" data-m="' + ym + '">' + esc(label) + '</button>';
     });
-
     $('#month-pills').innerHTML = html;
     document.querySelectorAll('#month-pills .pill').forEach(btn => {
       btn.onclick = () => {
@@ -1018,16 +1004,13 @@
     const activeEvs = getActiveEvents();
     const now = new Date();
     const minYm = getCurrentMonthKey();
-
     let y = calDate.getFullYear();
     let m = calDate.getMonth();
-    const viewYm = y + '-' + String(m + 1).padStart(2, '0');
-    if (viewYm < minYm) {
+    if (y + '-' + String(m + 1).padStart(2, '0') < minYm) {
       y = now.getFullYear();
       m = now.getMonth();
       calDate = new Date(y, m, 1);
     }
-
     $('#cal-prev').disabled = (y + '-' + String(m + 1).padStart(2, '0')) <= minYm;
     $('#cal-label').textContent = y + '. ' + HONAPOK[m];
 
@@ -1043,19 +1026,14 @@
     for (let i = 0; i < offset; i++) cells += '<span></span>';
     for (let d = 1; d <= daysInMonth; d++) {
       const key = y + '-' + String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
-      const hasEv = !!byDate[key];
-      const isSel = key === selectedDay;
-      cells += '<button type="button" class="cal-day' + (hasEv ? ' has' : '') + (isSel ? ' sel' : '') + '" data-d="' + key + '">' + d + '</button>';
+      cells += '<button type="button" class="cal-day' + (byDate[key] ? ' has' : '') + (key === selectedDay ? ' sel' : '') + '" data-d="' + key + '">' + d + '</button>';
     }
-
     $('#cal-grid').innerHTML = cells;
     document.querySelectorAll('#cal-grid .cal-day').forEach(btn => {
       btn.onclick = () => {
         const dKey = btn.dataset.d;
-        if (selectedDay === dKey) {
-          selectedDay = '';
-        } else {
-          selectedDay = dKey;
+        selectedDay = selectedDay === dKey ? '' : dKey;
+        if (selectedDay) {
           const [yy, mm] = dKey.split('-');
           selectedMonthKey = yy + '-' + mm;
         }
@@ -1090,29 +1068,19 @@
       const hasLong = !!longDesc;
       const isOpen = hasLong && openEventIds.has(String(ev.id));
 
-      let actionHtml = '';
-      if (ev.registered) {
-        actionHtml = '<span class="badge-done">✓ Regisztráltál</span>';
-      } else if (isFull) {
-        actionHtml = '<span class="badge-full">Az esemény betelt</span>';
-      } else {
-        actionHtml = '<button type="button" class="btn-reg" data-reg="' + esc(ev.id) + '">Regisztráció</button>';
-      }
+      const actionHtml = ev.registered
+        ? '<span class="badge-done">✓ Regisztráltál</span>'
+        : isFull
+          ? '<span class="badge-full">Az esemény betelt</span>'
+          : '<button type="button" class="btn-reg" data-reg="' + esc(ev.id) + '">Regisztráció</button>';
 
-      const capText = ev.capacity ? ('<span>· ' + esc(ev.taken) + '/' + esc(ev.capacity) + ' hely</span>') : '';
-      const timeText = ev.time ? ('<span>🕒 ' + esc(ev.time) + '</span>') : '';
-      const toggleHint = hasLong
-        ? '<span class="ev-toggle-hint">' + (isOpen ? 'Részletek elrejtése ▴' : 'Részletek ▾') + '</span>'
-        : '';
+      const extra = url
+        ? '<div><a class="ev-link" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">Esemény adatlapja →</a></div>'
+        : rawDesc
+          ? '<div style="font-size:0.86rem;color:var(--text-muted);margin-top:4px;">' + esc(rawDesc) + '</div>'
+          : '';
 
-      let extraLinkOrText = '';
-      if (url) {
-        extraLinkOrText = '<div><a class="ev-link" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">Esemény adatlapja →</a></div>';
-      } else if (rawDesc) {
-        extraLinkOrText = '<div style="font-size:0.86rem;color:var(--text-muted);margin-top:4px;">' + esc(rawDesc) + '</div>';
-      }
-
-      const collapseHtml = hasLong
+      const collapse = hasLong
         ? '<div class="ev-collapse"><div class="ev-collapse-inner"><div class="ev-longdesc">' + esc(longDesc) + '</div></div></div>'
         : '';
 
@@ -1125,9 +1093,13 @@
           '</div>' +
           '<div class="ev-main">' +
             '<h3>' + esc(ev.title) + '</h3>' +
-            '<div class="ev-meta">' + timeText + capText + toggleHint + '</div>' +
-            extraLinkOrText +
-            collapseHtml +
+            '<div class="ev-meta">' +
+              (ev.time ? '<span>🕒 ' + esc(ev.time) + '</span>' : '') +
+              (ev.capacity ? '<span>· ' + esc(ev.taken) + '/' + esc(ev.capacity) + ' hely</span>' : '') +
+              (hasLong ? '<span class="ev-toggle-hint">' + (isOpen ? 'Részletek elrejtése ▴' : 'Részletek ▾') + '</span>' : '') +
+            '</div>' +
+            extra +
+            collapse +
           '</div>' +
           '<div class="ev-actions">' + actionHtml + '</div>' +
         '</article>'
@@ -1139,17 +1111,10 @@
         if (e.target.closest('a, button')) return;
         const id = row.dataset.evId;
         if (!id) return;
-        if (openEventIds.has(id)) {
-          openEventIds.delete(id);
-          row.classList.remove('open');
-        } else {
-          openEventIds.add(id);
-          row.classList.add('open');
-        }
+        openEventIds.has(id) ? openEventIds.delete(id) : openEventIds.add(id);
+        row.classList.toggle('open');
         const hint = row.querySelector('.ev-toggle-hint');
-        if (hint) {
-          hint.textContent = row.classList.contains('open') ? 'Részletek elrejtése ▴' : 'Részletek ▾';
-        }
+        if (hint) hint.textContent = row.classList.contains('open') ? 'Részletek elrejtése ▴' : 'Részletek ▾';
       });
     });
 
@@ -1195,9 +1160,7 @@
     renderAll();
   }
 
-  $('#login-btn').addEventListener('click', () => {
-    doLogin($('#in-email').value.trim(), $('#in-code').value.trim(), false);
-  });
+  $('#login-btn').addEventListener('click', () => doLogin($('#in-email').value.trim(), $('#in-code').value.trim(), false));
   $('#in-code').addEventListener('keydown', e => {
     if (e.key === 'Enter') doLogin($('#in-email').value.trim(), $('#in-code').value.trim(), false);
   });
@@ -1215,10 +1178,8 @@
     showAuth('');
   });
   $('#cal-prev').addEventListener('click', () => {
-    const minYm = getCurrentMonthKey();
     const prev = new Date(calDate.getFullYear(), calDate.getMonth() - 1, 1);
-    const prevYm = prev.getFullYear() + '-' + String(prev.getMonth() + 1).padStart(2, '0');
-    if (prevYm < minYm) return;
+    if (prev.getFullYear() + '-' + String(prev.getMonth() + 1).padStart(2, '0') < getCurrentMonthKey()) return;
     calDate = prev;
     renderCalendar();
   });

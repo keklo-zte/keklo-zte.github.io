@@ -2,7 +2,7 @@
   "name": "Kék Ló Zeneterápiás Egyesület",
   "short_name": "Kék Ló",
   "description": "Programnaptár és tagi regisztráció",
-  "start_url": "./index.html",
+  "start_url": "./programok.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#0b1c2c",

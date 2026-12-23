@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Programok · Kék Ló Zeneterápiás Egyesület</title>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
   <style>
     :root {
       --bg-deep: #0b1c2c;
@@ -37,7 +38,6 @@
 
     a { color: inherit; }
 
-    /* Fejléc / navigáció */
     .topbar {
       border-bottom: 1px solid var(--border);
       background: rgba(11, 28, 44, 0.85);
@@ -112,6 +112,23 @@
       background: rgba(255, 255, 255, 0.08);
       border-color: var(--accent);
     }
+    .btn-accent-outline {
+      border-color: rgba(126, 200, 227, 0.55);
+      background: rgba(126, 200, 227, 0.12);
+      color: var(--vilagos);
+      font-weight: 500;
+    }
+
+    @media (display-mode: standalone) {
+      .standalone-hide,
+      #download-app-btn {
+        display: none !important;
+      }
+    }
+    body.is-standalone .standalone-hide,
+    body.is-standalone #download-app-btn {
+      display: none !important;
+    }
 
     .container {
       max-width: 1080px;
@@ -119,7 +136,6 @@
       padding: 36px 24px 84px;
     }
 
-    /* Belépő kártya */
     .auth-card {
       max-width: 480px;
       margin: 36px auto;
@@ -209,7 +225,6 @@
     }
     .auth-foot a { color: var(--accent); text-decoration: underline; }
 
-    /* Programnézet fejléce és szűrők */
     .page-head {
       display: flex;
       align-items: flex-end;
@@ -292,7 +307,6 @@
       cursor: pointer;
     }
 
-    /* Kétszintes nézet: bal oldalon kompakt naptár, jobb oldalon Akvárium-stílusú programsorok */
     .layout-grid {
       display: grid;
       grid-template-columns: 320px 1fr;
@@ -300,9 +314,7 @@
       align-items: start;
     }
     @media (max-width: 900px) {
-      .layout-grid {
-        grid-template-columns: 1fr;
-      }
+      .layout-grid { grid-template-columns: 1fr; }
     }
 
     .cal-panel {
@@ -375,9 +387,7 @@
       justify-content: center;
       transition: background 0.15s, border-color 0.15s;
     }
-    .cal-day:hover {
-      background: rgba(126, 200, 227, 0.12);
-    }
+    .cal-day:hover { background: rgba(126, 200, 227, 0.12); }
     .cal-day.has {
       background: rgba(74, 144, 196, 0.24);
       border-color: rgba(126, 200, 227, 0.45);
@@ -399,9 +409,7 @@
       border-color: var(--accent);
       font-weight: 700;
     }
-    .cal-day.sel::after {
-      background: #081826;
-    }
+    .cal-day.sel::after { background: #081826; }
     .cal-hint {
       margin-top: 14px;
       font-size: 0.78rem;
@@ -409,7 +417,6 @@
       line-height: 1.45;
     }
 
-    /* Akvárium-stílusú vízszintes programsorok + lenyitható leírás */
     .event-feed {
       display: flex;
       flex-direction: column;
@@ -426,9 +433,7 @@
       padding: 18px 22px;
       transition: transform 0.18s, background 0.18s, border-color 0.18s;
     }
-    .ev-row.expandable {
-      cursor: pointer;
-    }
+    .ev-row.expandable { cursor: pointer; }
     .ev-row:hover {
       transform: translateY(-2px);
       background: var(--bg-card-hover);
@@ -524,18 +529,13 @@
       border-bottom-style: solid;
     }
 
-    /* Sima lefele nyíló leírás blokk */
     .ev-collapse {
       display: grid;
       grid-template-rows: 0fr;
       transition: grid-template-rows 0.26s ease;
     }
-    .ev-row.open .ev-collapse {
-      grid-template-rows: 1fr;
-    }
-    .ev-collapse-inner {
-      overflow: hidden;
-    }
+    .ev-row.open .ev-collapse { grid-template-rows: 1fr; }
+    .ev-collapse-inner { overflow: hidden; }
     .ev-longdesc {
       margin-top: 12px;
       padding-top: 12px;
@@ -572,13 +572,8 @@
       white-space: nowrap;
       transition: transform 0.15s, opacity 0.15s;
     }
-    .btn-reg:hover:not(:disabled) {
-      transform: translateY(-1px);
-    }
-    .btn-reg:disabled {
-      opacity: 0.6;
-      cursor: default;
-    }
+    .btn-reg:hover:not(:disabled) { transform: translateY(-1px); }
+    .btn-reg:disabled { opacity: 0.6; cursor: default; }
     .badge-done {
       display: inline-flex;
       align-items: center;
@@ -606,6 +601,77 @@
       color: var(--text-muted);
     }
 
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 14, 23, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--bg-card);
+      border: 1px solid rgba(126, 200, 227, 0.32);
+      border-radius: 22px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+    }
+    .modal-eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .modal-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.65rem;
+      color: #fff;
+      line-height: 1.2;
+    }
+    .modal-code {
+      margin-top: 6px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 1px;
+    }
+    .modal-email {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .qr-box {
+      margin: 20px auto 14px;
+      width: 224px;
+      height: 224px;
+      padding: 12px;
+      background: #ffffff;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qr-box img,
+    .qr-box canvas {
+      width: 200px !important;
+      height: 200px !important;
+      display: block;
+    }
+    .modal-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
     [hidden] { display: none !important; }
   </style>
 </head>
@@ -622,14 +688,14 @@
     </a>
     <div class="top-actions">
       <span class="user-badge" id="user-badge" hidden></span>
+      <button class="btn-ghost btn-accent-outline" id="mydata-btn" type="button" hidden>Adataim</button>
       <button class="btn-ghost" id="logout-btn" type="button" hidden>Kilépés</button>
-      <a class="btn-ghost" href="index.html">← Főoldal</a>
+      <a class="btn-ghost standalone-hide" href="index.html">← Főoldal</a>
     </div>
   </div>
 </header>
 
 <main class="container">
-  <!-- Bejelentkezés -->
   <section class="auth-card" id="auth-view">
     <div class="eyebrow">Tagi belépés</div>
     <h1>Programnaptár</h1>
@@ -649,7 +715,6 @@
     </div>
   </section>
 
-  <!-- Programok nézet -->
   <section id="program-view" hidden>
     <div class="page-head">
       <div>
@@ -684,11 +749,30 @@
   </section>
 </main>
 
+<div class="modal-backdrop" id="mydata-modal" role="dialog" aria-modal="true" aria-labelledby="modal-name">
+  <div class="modal-card">
+    <div class="modal-eyebrow">Digitális tagkártya</div>
+    <div class="modal-name" id="modal-name"></div>
+    <div class="modal-code" id="modal-code"></div>
+    <div class="modal-email" id="modal-email"></div>
+    <div class="qr-box" id="qr-container"></div>
+    <div class="modal-note">Beléptetéskor csak személyazonosság igazolásával együtt érvényes.</div>
+    <button class="btn-primary" id="close-modal-btn" type="button">Bezárás</button>
+  </div>
+</div>
+
 <script>
 (function () {
   const API = 'https://script.google.com/macros/s/AKfycbycPiWxghpoeQ4NwxspZpAoHrLLK6S-goopgAWq81oS0VvJmPl3FeyWK8kmbOWxFjot/exec';
   const FORM = 'https://forms.gle/Vyf7BvmNMbBAo3Qo6';
   const STORAGE_KEY = 'keklo_program_auth_v1';
+
+  const isStandalone =
+    window.matchMedia('(display-mode: standalone)').matches ||
+    window.navigator.standalone === true;
+  if (isStandalone) {
+    document.body.classList.add('is-standalone');
+  }
 
   const HONAPOK = [
     'Január','Február','Március','Április','Május','Június',
@@ -708,8 +792,8 @@
   let auth = null;
   let events = [];
   let calDate = new Date();
-  let selectedMonthKey = ''; // pl. '2026-12' vagy 'all'
-  let selectedDay = '';      // pl. '2026-12-18' vagy ''
+  let selectedMonthKey = '';
+  let selectedDay = '';
   let openEventIds = new Set();
   let noticeText = '';
 
@@ -762,26 +846,67 @@
     $('#program-view').hidden = true;
     $('#auth-view').hidden = false;
     $('#user-badge').hidden = true;
+    $('#mydata-btn').hidden = true;
     $('#logout-btn').hidden = true;
     $('#auth-msg').innerHTML = msg || '';
   }
 
+  function renderQrCode(codeValue) {
+    const box = $('#qr-container');
+    box.innerHTML = '';
+    const text = String(codeValue || '').trim().toUpperCase();
+    if (!text) return;
+
+    if (typeof QRCode !== 'undefined') {
+      new QRCode(box, {
+        text,
+        width: 200,
+        height: 200,
+        correctLevel: QRCode.CorrectLevel.M
+      });
+    } else {
+      const img = document.createElement('img');
+      img.alt = 'QR kód: ' + text;
+      img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=' + encodeURIComponent(text);
+      box.appendChild(img);
+    }
+  }
+
+  function openMyDataModal() {
+    if (!auth) return;
+    const cleanCode = String(auth.code || '').trim().toUpperCase();
+    $('#modal-name').textContent = auth.name || 'Tag';
+    $('#modal-code').textContent = 'Tagkód: ' + cleanCode;
+    $('#modal-email').textContent = auth.email || '';
+    renderQrCode(cleanCode);
+    $('#mydata-modal').classList.add('open');
+  }
+
+  function closeMyDataModal() {
+    $('#mydata-modal').classList.remove('open');
+  }
+
   async function doLogin(email, code, silent) {
-    if (!email || !code) {
+    const cleanEmail = String(email || '').trim();
+    const cleanCode = String(code || '').trim();
+    if (!cleanEmail || !cleanCode) {
       if (!silent) $('#auth-msg').textContent = 'Kérlek, add meg mindkét adatot.';
       return;
     }
-    $('#login-btn').disabled = true;
-    $('#login-btn').textContent = 'Ellenőrzés...';
-    $('#auth-msg').textContent = '';
+
+    if (!silent) {
+      $('#login-btn').disabled = true;
+      $('#login-btn').textContent = 'Ellenőrzés...';
+      $('#auth-msg').textContent = '';
+    }
 
     try {
-      const r = await api({ action: 'events', email, code });
+      const r = await api({ action: 'events', email: cleanEmail, code: cleanCode });
       if (r.ok) {
-        auth = { email, code, name: r.name };
+        auth = { email: cleanEmail, code: cleanCode, name: r.name };
         events = Array.isArray(r.events) ? r.events : [];
         openEventIds.clear();
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ email, code })); } catch (e) {}
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ email: cleanEmail, code: cleanCode })); } catch (e) {}
 
         const activeEvs = getActiveEvents();
         const now = new Date();
@@ -809,8 +934,9 @@
         $('#auth-view').hidden = true;
         $('#program-view').hidden = false;
         $('#user-badge').hidden = false;
+        $('#mydata-btn').hidden = false;
         $('#logout-btn').hidden = false;
-        $('#user-badge').textContent = r.name + ' · ' + code.toUpperCase();
+        $('#user-badge').textContent = r.name + ' · ' + cleanCode.toUpperCase();
         $('#welcome-title').textContent = 'Szia, ' + r.name + '!';
         renderAll();
         return;
@@ -1048,10 +1174,16 @@
   $('#in-code').addEventListener('keydown', e => {
     if (e.key === 'Enter') doLogin($('#in-email').value.trim(), $('#in-code').value.trim(), false);
   });
+  $('#mydata-btn').addEventListener('click', openMyDataModal);
+  $('#close-modal-btn').addEventListener('click', closeMyDataModal);
+  $('#mydata-modal').addEventListener('click', e => {
+    if (e.target === $('#mydata-modal')) closeMyDataModal();
+  });
   $('#logout-btn').addEventListener('click', () => {
     auth = null;
     events = [];
     openEventIds.clear();
+    closeMyDataModal();
     try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
     showAuth('');
   });
@@ -1072,7 +1204,6 @@
     renderAll();
   });
 
-  // Automatikus belépés, ha korábban már bejelentkezett ezen az eszközön
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
     if (saved && saved.email && saved.code) {

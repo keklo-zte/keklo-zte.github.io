@@ -470,10 +470,18 @@
       bottom: 4px;
     }
     .cal-day.reg {
+      background: rgba(76, 212, 136, 0.22);
       border-color: var(--ok);
       box-shadow: 0 0 0 1px rgba(76, 212, 136, 0.35);
+      color: #fff;
+      font-weight: 600;
+    }
+    .cal-day.reg:hover {
+      background: rgba(76, 212, 136, 0.32);
     }
     .cal-day.reg.sel {
+      background: rgba(76, 212, 136, 0.38);
+      color: #fff;
       border-color: var(--ok);
       box-shadow: 0 0 0 2px rgba(76, 212, 136, 0.55);
     }
@@ -854,7 +862,7 @@
             <button id="cal-next" type="button" aria-label="Következő hónap">›</button>
           </div>
           <div class="cal-grid" id="cal-grid"></div>
-          <div class="cal-hint">A kiemelt, pöttyös napokon van meghirdetett program. A zöld keret jelzi, ha már regisztráltál aznapi eseményre.</div>
+          <div class="cal-hint">A kiemelt, pöttyös napokon van meghirdetett program. A zöld keret és belső kitöltés jelzi, ha már regisztráltál aznapi eseményre.</div>
         </aside>
       </div>
       <div class="event-feed" id="event-feed"></div>

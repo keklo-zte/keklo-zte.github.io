@@ -1038,6 +1038,14 @@
         openEventIds.clear();
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ email: cleanEmail, code: cleanCode })); } catch (e) {}
 
+        const params = new URLSearchParams(window.location.search);
+        const wantMyData = params.get('view') === 'adataim';
+        const stayHere = wantMyData || params.get('stay') === '1';
+        if (isStandalone && !stayHere) {
+          window.location.replace('index.html');
+          return;
+        }
+
         const activeEvs = getActiveEvents();
         const now = new Date();
         const currentYm = getCurrentMonthKey();
@@ -1064,6 +1072,9 @@
         $('#user-badge').textContent = r.name + ' · ' + cleanCode.toUpperCase();
         $('#welcome-title').textContent = 'Szia, ' + r.name + '!';
         renderAll();
+        if (wantMyData) {
+          setTimeout(openMyDataModal, 80);
+        }
         return;
       }
 

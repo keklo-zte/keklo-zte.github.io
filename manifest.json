@@ -1,25 +1,22 @@
 {
   "name": "Kék Ló Zeneterápiás Egyesület",
-  "short_name": "Kék Ló",
-  "description": "Programnaptár és tagi regisztráció",
-  "start_url": "./programok.html",
+  "short_name": "BlueHorse",
+  "description": "Kék Ló Zeneterápiás Egyesület – programok, közösség és tagi belépés.",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0b1c2c",
-  "theme_color": "#0b1c2c",
-  "lang": "hu",
+  "background_color": "#1a3d5c",
+  "theme_color": "#1a3d5c",
   "icons": [
     {
       "src": "logo.jpg",
       "sizes": "192x192",
-      "type": "image/jpeg",
-      "purpose": "any"
+      "type": "image/jpeg"
     },
     {
       "src": "logo.jpg",
       "sizes": "512x512",
-      "type": "image/jpeg",
-      "purpose": "any"
+      "type": "image/jpeg"
     }
   ]
 }

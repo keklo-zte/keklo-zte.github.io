@@ -374,6 +374,7 @@
   /* Állandó bejelentkezési állapot ellenőrzése (localStorage) */
   function hasSavedSession() {
     const keys = [
+      'keklo_program_auth_v1',
       'keklo_member_session_v1',
       'keklo_user',
       'keklo_member',
@@ -386,7 +387,7 @@
         if (!raw) continue;
         if (raw === '1' || raw === 'true') return true;
         const parsed = JSON.parse(raw);
-        if (parsed && (parsed.email || parsed.memberId || parsed.id || parsed.token || parsed.loggedIn)) {
+        if (parsed && (parsed.email || parsed.code || parsed.memberId || parsed.id || parsed.token || parsed.loggedIn)) {
           return true;
         }
       } catch (e) {}

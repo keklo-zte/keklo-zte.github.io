@@ -19,7 +19,7 @@
 
   <!-- PWA beállítások -->
   <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#12233d">
+  <meta name="theme-color" content="#070b18">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="BlueHorse">
@@ -28,25 +28,27 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
   <style>
     :root {
-      --kek:      #4a90c4;
-      --sotet:    #12233d;
-      --vilagos:  #d8c8f5;
-      --feher:    #e9eef6;
-      --szurke:   #4c5b73;
-      --accent:   #7ec8e3;
-      --szurreal: #e8998d;
-      --ibolyas:  #7d6bb8;
+      --kek:      #1d8fe1;
+      --sotet:    #070b18;
+      --vilagos:  #8cf7ff;
+      --feher:    #0c1224;
+      --szurke:   #b9c7e8;
+      --accent:   #b8ff3b;
+      --szurreal: #ff3b5c;
+      --ibolyas:  #9b2cff;
+      --lap:      #141d38;
+      --szoveg:   #f4f7ff;
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
       font-family: 'Inter', sans-serif;
       background:
-        radial-gradient(circle at 12% 18%, rgba(125, 107, 184, 0.16) 0%, transparent 42%),
-        radial-gradient(circle at 88% 12%, rgba(232, 153, 141, 0.16) 0%, transparent 38%),
-        radial-gradient(circle at 70% 82%, rgba(74, 144, 196, 0.14) 0%, transparent 46%),
+        radial-gradient(circle at 8% 12%, rgba(255, 59, 92, 0.28) 0%, transparent 34%),
+        radial-gradient(circle at 92% 18%, rgba(184, 255, 59, 0.17) 0%, transparent 30%),
+        radial-gradient(circle at 50% 88%, rgba(155, 44, 255, 0.34) 0%, transparent 45%),
         var(--feher);
-      color: var(--sotet);
+      color: var(--szoveg);
       font-weight: 300;
     }
 
@@ -80,9 +82,9 @@
     /* Standalone módban: alapból csak a hero látszik, a szekciók kattintásra nyílnak alatta */
     html.is-standalone body {
       background:
-        radial-gradient(circle at 18% 20%, rgba(232, 153, 141, 0.28) 0%, transparent 44%),
-        radial-gradient(circle at 85% 75%, rgba(125, 107, 184, 0.36) 0%, transparent 50%),
-        linear-gradient(155deg, #0d182b 0%, #243263 46%, #3b6ea5 100%);
+        radial-gradient(circle at 15% 15%, rgba(255, 59, 92, 0.38) 0%, transparent 42%),
+        radial-gradient(circle at 85% 80%, rgba(184, 255, 59, 0.22) 0%, transparent 38%),
+        linear-gradient(150deg, #050814 0%, #1d0c3d 52%, #093561 100%);
       min-height: 100dvh;
       padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px));
     }
@@ -101,13 +103,14 @@
     html.is-standalone .app-section-open {
       display: block !important;
       position: relative;
-      background: var(--feher);
+      background: var(--lap);
+      border: 1px solid rgba(255, 59, 92, 0.5);
       border-radius: 20px;
-      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.65);
       animation: appReveal 0.2s ease;
     }
     html.is-standalone .join-section.app-section-open {
-      background: linear-gradient(135deg, #1b2447, #4a3f7a 55%, #3a6b9c);
+      background: linear-gradient(135deg, #2a0936, #071b42 60%, #120624);
       max-width: 800px;
       margin-left: auto;
       margin-right: auto;
@@ -127,18 +130,13 @@
     .app-close-btn {
       padding: 6px 14px;
       border-radius: 999px;
-      border: 1px solid rgba(18, 35, 61, 0.22);
-      background: rgba(18, 35, 61, 0.08);
-      color: var(--sotet);
+      border: 1px solid var(--accent);
+      background: rgba(184, 255, 59, 0.12);
+      color: var(--accent);
       font: inherit;
       font-size: 0.82rem;
       font-weight: 500;
       cursor: pointer;
-    }
-    html.is-standalone .join-section .app-close-btn {
-      border-color: rgba(255, 255, 255, 0.35);
-      background: rgba(255, 255, 255, 0.14);
-      color: #fff;
     }
 
     /* Jobb felső sarokban lévő látogatószámláló */
@@ -152,27 +150,27 @@
       gap: 8px;
       padding: 8px 14px;
       border-radius: 999px;
-      background: rgba(18, 27, 54, 0.82);
+      background: rgba(7, 11, 24, 0.88);
       backdrop-filter: blur(10px);
-      border: 1px solid rgba(232, 153, 141, 0.35);
+      border: 1px solid var(--accent);
       color: #fff;
       font-size: 0.82rem;
       font-weight: 400;
       letter-spacing: 0.2px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 0 24px rgba(184, 255, 59, 0.2);
       pointer-events: none;
     }
     .visit-counter strong {
-      color: var(--szurreal);
+      color: var(--accent);
       font-weight: 600;
     }
 
     .hero {
       min-height: 100vh;
       background:
-        radial-gradient(circle at 18% 24%, rgba(232, 153, 141, 0.34) 0%, transparent 42%),
-        radial-gradient(circle at 84% 72%, rgba(125, 107, 184, 0.42) 0%, transparent 48%),
-        linear-gradient(155deg, #0e192e 0%, #263366 48%, #3c6ea3 100%);
+        radial-gradient(circle at 14% 26%, rgba(255, 59, 92, 0.44) 0%, transparent 38%),
+        radial-gradient(circle at 88% 72%, rgba(184, 255, 59, 0.24) 0%, transparent 36%),
+        conic-gradient(from 210deg at 50% 45%, #070b18 0deg, #2d0c4e 110deg, #063d6e 220deg, #4b0c29 310deg, #070b18 360deg);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -185,116 +183,123 @@
     .hero::before {
       content: '';
       position: absolute;
-      width: 680px;
-      height: 680px;
+      width: 760px;
+      height: 760px;
       background:
-        radial-gradient(circle at 35% 35%, rgba(232, 153, 141, 0.22) 0%, transparent 55%),
-        radial-gradient(circle at 70% 65%, rgba(126, 200, 227, 0.2) 0%, transparent 65%);
-      top: -160px;
-      right: -160px;
+        conic-gradient(from 0deg, rgba(255, 59, 92, 0.22), rgba(140, 247, 255, 0.22), rgba(184, 255, 59, 0.2), rgba(155, 44, 255, 0.25), rgba(255, 59, 92, 0.22));
+      filter: blur(56px);
+      top: -180px;
+      right: -180px;
       pointer-events: none;
-      animation: dreamDrift 16s ease-in-out infinite alternate;
+      animation: acidSpin 24s linear infinite;
     }
-    @keyframes dreamDrift {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(-36px, 28px) scale(1.08); }
+    @keyframes acidSpin {
+      0% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(180deg) scale(1.12); }
+      100% { transform: rotate(360deg) scale(1); }
     }
     .logo-wrap {
       width: 160px;
       height: 160px;
       border-radius: 50%;
       overflow: hidden;
-      border: 4px solid rgba(232, 153, 141, 0.55);
+      border: 3px solid var(--accent);
       margin-bottom: 32px;
-      box-shadow: 0 10px 44px rgba(125, 107, 184, 0.35), 0 0 0 8px rgba(255, 255, 255, 0.08);
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 0 0 6px rgba(255, 59, 92, 0.55), 0 16px 50px rgba(0, 0, 0, 0.75);
+      transform: rotate(-3deg);
     }
-    .logo-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .logo-wrap img { width: 100%; height: 100%; object-fit: cover; filter: contrast(1.18) saturate(1.25); }
     .hero h1 {
       font-family: 'Playfair Display', serif;
-      font-size: clamp(2rem, 6vw, 4rem);
+      font-size: clamp(2.1rem, 6.2vw, 4.2rem);
       color: #fff;
-      line-height: 1.1;
+      line-height: 1.06;
       margin-bottom: 12px;
       letter-spacing: -0.5px;
-      text-shadow: 0 8px 30px rgba(10, 16, 36, 0.45);
+      position: relative;
+      z-index: 1;
+      text-shadow: 3px 3px 0 var(--szurreal), -3px -2px 0 rgba(140, 247, 255, 0.45);
     }
     .hero .tagline {
-      font-size: clamp(0.9rem, 2.5vw, 1.15rem);
-      color: var(--vilagos);
+      font-size: clamp(0.92rem, 2.5vw, 1.18rem);
+      color: var(--accent);
       font-style: italic;
       margin-bottom: 48px;
-      max-width: 520px;
+      max-width: 540px;
       font-family: 'Playfair Display', serif;
       font-weight: 400;
+      position: relative;
+      z-index: 1;
     }
-    .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+    .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; position: relative; z-index: 1; }
     .btn-primary {
       padding: 14px 32px;
-      background: linear-gradient(135deg, #fff6f2 0%, var(--vilagos) 100%);
+      background: linear-gradient(135deg, var(--accent) 0%, var(--vilagos) 100%);
       color: var(--sotet);
       border: none;
       border-radius: 50px;
       font-size: 1rem;
-      font-weight: 500;
+      font-weight: 600;
       text-decoration: none;
-      transition: transform 0.2s, box-shadow 0.2s;
-      box-shadow: 0 6px 24px rgba(232, 153, 141, 0.28);
+      transition: transform 0.18s, box-shadow 0.2s;
+      box-shadow: 0 0 28px rgba(184, 255, 59, 0.35);
       display: inline-block;
       cursor: pointer;
       font-family: inherit;
     }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(232, 153, 141, 0.42); }
+    .btn-primary:hover { transform: translateY(-2px) skewX(-2deg); box-shadow: 0 0 36px rgba(255, 59, 92, 0.55); }
     .btn-outline {
       padding: 14px 32px;
-      background: rgba(18, 27, 54, 0.22);
+      background: rgba(7, 11, 24, 0.65);
       color: #fff;
-      border: 2px solid rgba(216, 200, 245, 0.55);
+      border: 2px solid rgba(255, 59, 92, 0.7);
       border-radius: 50px;
       font-size: 1rem;
       font-weight: 400;
       text-decoration: none;
-      transition: background 0.2s, border-color 0.2s;
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
       cursor: pointer;
       font-family: inherit;
     }
-    .btn-outline:hover { background: rgba(232, 153, 141, 0.18); border-color: var(--szurreal); }
-    .social-bar { position: absolute; top: 32px; left: 32px; display: flex; flex-direction: column; gap: 16px; }
-    .social-bar a { color: rgba(255,255,255,0.52); transition: color 0.2s; }
-    .social-bar a:hover { color: var(--szurreal); }
+    .btn-outline:hover { background: var(--szurreal); border-color: var(--accent); color: #fff; }
+    .social-bar { position: absolute; top: 32px; left: 32px; display: flex; flex-direction: column; gap: 16px; z-index: 2; }
+    .social-bar a { color: var(--vilagos); transition: color 0.2s, transform 0.2s; }
+    .social-bar a:hover { color: var(--accent); transform: scale(1.15); }
     section { padding: 80px 20px; max-width: 800px; margin: 0 auto; }
-    .section-label { font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase; color: var(--ibolyas); font-weight: 500; margin-bottom: 12px; }
-    h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 4vw, 2.8rem); color: var(--sotet); margin-bottom: 24px; line-height: 1.2; }
+    .section-label { font-size: 0.75rem; letter-spacing: 3.5px; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 12px; }
+    h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.85rem, 4.2vw, 2.9rem); color: #fff; margin-bottom: 24px; line-height: 1.15; text-shadow: 2px 2px 0 rgba(155, 44, 255, 0.6); }
     p { color: var(--szurke); line-height: 1.8; font-size: 1.05rem; margin-bottom: 16px; }
     .divider {
-      width: 76px;
-      height: 3px;
-      background: linear-gradient(90deg, var(--ibolyas), var(--szurreal), var(--accent));
+      width: 96px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--szurreal), var(--ibolyas), var(--accent), var(--vilagos));
       border-radius: 2px;
       margin-bottom: 32px;
     }
     .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; margin-top: 40px; }
     .card {
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(8px);
-      border-radius: 18px;
+      background: var(--lap);
+      border-radius: 4px 22px 6px 22px;
       padding: 28px 24px;
-      box-shadow: 0 8px 28px rgba(125, 107, 184, 0.12);
-      border: 1px solid rgba(125, 107, 184, 0.22);
+      box-shadow: 6px 6px 0 rgba(255, 59, 92, 0.45);
+      border: 1px solid rgba(140, 247, 255, 0.35);
       transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
     }
-    .card:hover { transform: translateY(-4px); box-shadow: 0 12px 34px rgba(232, 153, 141, 0.22); border-color: rgba(232, 153, 141, 0.55); }
+    .card:hover { transform: translateY(-4px) rotate(-0.6deg); box-shadow: 8px 8px 0 var(--accent); border-color: var(--accent); }
     .card-icon { font-size: 2rem; margin-bottom: 12px; }
-    .card h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--sotet); margin-bottom: 8px; }
+    .card h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--vilagos); margin-bottom: 8px; }
     .card p { font-size: 0.9rem; margin: 0; }
     .doc-list { list-style: none; margin-top: 32px; }
-    .doc-list li { border-bottom: 1px solid rgba(125, 107, 184, 0.2); }
-    .doc-list li:first-child { border-top: 1px solid rgba(125, 107, 184, 0.2); }
-    .doc-list a { display: flex; align-items: center; gap: 16px; padding: 20px 0; text-decoration: none; color: var(--sotet); font-size: 1rem; transition: color 0.2s; }
-    .doc-list a:hover { color: var(--ibolyas); }
+    .doc-list li { border-bottom: 1px solid rgba(255, 59, 92, 0.35); }
+    .doc-list li:first-child { border-top: 1px solid rgba(255, 59, 92, 0.35); }
+    .doc-list a { display: flex; align-items: center; gap: 16px; padding: 20px 0; text-decoration: none; color: #fff; font-size: 1rem; transition: color 0.2s; }
+    .doc-list a:hover { color: var(--accent); }
     .doc-icon {
       width: 40px;
       height: 40px;
-      background: linear-gradient(135deg, var(--vilagos), var(--szurreal));
+      background: linear-gradient(135deg, var(--szurreal), var(--ibolyas));
       border-radius: 10px;
       display: flex;
       align-items: center;
@@ -302,39 +307,42 @@
       font-size: 1.2rem;
       flex-shrink: 0;
     }
-    .doc-arrow { margin-left: auto; color: var(--ibolyas); font-size: 1.2rem; }
+    .doc-arrow { margin-left: auto; color: var(--accent); font-size: 1.2rem; }
     .join-section {
       background:
-        radial-gradient(circle at 85% 20%, rgba(232, 153, 141, 0.34) 0%, transparent 45%),
-        linear-gradient(135deg, #16213e, #362e63 55%, #2d5f8d);
-      border-radius: 26px;
+        radial-gradient(circle at 18% 20%, rgba(184, 255, 59, 0.24) 0%, transparent 42%),
+        radial-gradient(circle at 85% 75%, rgba(255, 59, 92, 0.42) 0%, transparent 45%),
+        linear-gradient(135deg, #1a0836, #07224d 58%, #2e0929);
+      border: 1px solid var(--szurreal);
+      border-radius: 28px 6px 28px 6px;
       padding: 60px 40px;
       text-align: center;
       max-width: 760px;
       margin: 0 auto 80px;
-      box-shadow: 0 20px 50px rgba(22, 33, 62, 0.28);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
     }
     .join-section h2 { color: #fff; }
     .join-section p { color: var(--vilagos); }
     .adatkez {
-      background: rgba(255, 255, 255, 0.92);
+      background: var(--lap);
       border-radius: 18px;
       padding: 40px;
-      box-shadow: 0 8px 30px rgba(125, 107, 184, 0.12);
-      border: 1px solid rgba(125, 107, 184, 0.22);
+      box-shadow: 8px 8px 0 rgba(155, 44, 255, 0.4);
+      border: 1px solid rgba(140, 247, 255, 0.3);
     }
-    .adatkez h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--sotet); margin: 24px 0 8px; }
+    .adatkez h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--accent); margin: 24px 0 8px; }
     .adatkez h3:first-child { margin-top: 0; }
-    .adatkez a { color: var(--ibolyas); }
+    .adatkez a { color: var(--vilagos); }
     footer {
-      background: linear-gradient(180deg, #16213e 0%, #0d1528 100%);
-      color: rgba(255,255,255,0.58);
+      background: linear-gradient(180deg, #120726 0%, #050814 100%);
+      border-top: 2px solid var(--szurreal);
+      color: rgba(255,255,255,0.68);
       text-align: center;
       padding: 40px 20px;
       font-size: 0.85rem;
       line-height: 1.8;
     }
-    footer a { color: var(--szurreal); text-decoration: none; }
+    footer a { color: var(--accent); text-decoration: none; }
     @media (max-width: 600px) {
       .join-section { padding: 40px 24px; margin: 0 20px 80px; }
       .adatkez { padding: 24px; }
@@ -401,8 +409,8 @@
   <p style="max-width:600px; margin:0 auto 16px;">Mindannyiunk kedvenc pacija miközben a carrarai márványt vágta az új vizesblokkhoz, váratlanul eltemette a felújítás több- új, lopakodó költsége.</p>
   <p style="max-width:600px; margin:0 auto 16px;">Itt a lehetőség, hogy lelked egy darabja után, most verítéked gyümölcsét is felajánlhasd az igaz hősök útjára lépendő!</p>
   <p style="max-width:600px; margin:0 auto 32px;">Kevésbé költőien: nem várt módon kurvára megnőtt a felújítás költsége és sajnos nem tudunk csak a lelkünkkel fizetni érte. Ha bárki be tud szállni a közösbe, hálánk örökké üldözni fogja!</p>
-  <a href="https://4fund.com/hu/99gv34" target="_blank" rel="noopener noreferrer" class="btn-primary" style="background:linear-gradient(135deg,#263366,#7d6bb8);color:white;font-size:1.1rem;padding:16px 40px;">🦄 Adományozok!</a>
-  <p style="margin-top:16px;font-size:0.85rem;color:#4c5b73;">&lt;33🦄</p>
+  <a href="https://4fund.com/hu/99gv34" target="_blank" rel="noopener noreferrer" class="btn-primary" style="background:linear-gradient(135deg,#ff3b5c,#9b2cff);color:white;font-size:1.1rem;padding:16px 40px;">🦄 Adományozok!</a>
+  <p style="margin-top:16px;font-size:0.85rem;color:var(--accent);">&lt;33🦄</p>
 </section>
 
 <section id="rolunk" style="text-align:center; padding:60px 20px; max-width:760px; margin:0 auto;">
@@ -435,12 +443,12 @@
 
 <div class="join-section" id="tagfelvetel">
   <div class="app-close-bar"><button type="button" class="app-close-btn">Bezárás ✕</button></div>
-  <div class="section-label" style="color: var(--szurreal);">Tagság</div>
+  <div class="section-label" style="color: var(--accent);">Tagság</div>
   <h2>Legyél te is tagunk!</h2>
   <p>A tagfelvétel online, néhány perc alatt intézhető. Töltsd ki az űrlapot, és az elnök 30 napon belül értesít a döntésről.</p>
   <br>
   <a href="https://forms.gle/Vyf7BvmNMbBAo3Qo6" class="btn-primary" target="_blank" rel="noopener noreferrer">📋 Tagfelvételi űrlap kitöltése</a>
-  <p style="margin-top: 24px; font-size: 0.85rem; color: rgba(216,200,245,0.78);">Nincs tagdíj. Csak az egyesület céljaival való azonosulás szükséges.</p>
+  <p style="margin-top: 24px; font-size: 0.85rem; color: var(--vilagos);">Nincs tagdíj. Csak az egyesület céljaival való azonosulás szükséges.</p>
 </div>
 
 <section id="dokumentumok">
@@ -512,7 +520,6 @@
     document.body.classList.add('is-standalone');
   }
 
-  /* Állandó bejelentkezési állapot ellenőrzése (localStorage) */
   function hasSavedSession() {
     const keys = [
       'keklo_program_auth_v1',

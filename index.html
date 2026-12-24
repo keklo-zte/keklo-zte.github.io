@@ -39,12 +39,16 @@
     html { scroll-behavior: smooth; }
     body { font-family: 'Inter', sans-serif; background: var(--feher); color: var(--sotet); font-weight: 300; }
 
-    /* Csak az applikációban (standalone) látható gomb */
+    /* Csak az applikációban (standalone) látható gombok */
     .app-only-btn { display: none !important; }
     @media (display-mode: standalone) {
       .app-only-btn { display: inline-block !important; }
     }
     html.is-standalone .app-only-btn { display: inline-block !important; }
+
+    /* Csak bejelentkezett app-állapotban látható Adataim gomb */
+    #adataim-btn { display: none !important; }
+    body.is-logged-in #adataim-btn { display: inline-block !important; }
 
     /* Telepített app (standalone) módban rejtett elemek */
     @media (display-mode: standalone) {
@@ -216,6 +220,7 @@
   <div class="hero-btns">
     <a href="#tagfelvetel" class="btn-primary" data-app-section="tagfelvetel">🐴 Tagság</a>
     <a href="programok.html" id="programok-btn" class="btn-outline">🎪 Programok</a>
+    <a href="programok.html?view=adataim" id="adataim-btn" class="btn-outline app-only-btn">🪪 Adataim</a>
     <a href="https://4fund.com/hu/99gv34" target="_blank" rel="noopener noreferrer" class="btn-outline web-only-btn">🦄 Adományozok</a>
     <button type="button" id="download-app-btn" class="btn-outline">📲 Applikáció letöltése</button>
     <button type="button" id="push-btn" class="btn-outline app-only-btn">🔔 Értesítések</button>
@@ -366,6 +371,33 @@
     document.body.classList.add('is-standalone');
   }
 
+  /* Állandó bejelentkezési állapot ellenőrzése (localStorage) */
+  function hasSavedSession() {
+    const keys = [
+      'keklo_member_session_v1',
+      'keklo_user',
+      'keklo_member',
+      'memberSession',
+      'authUser'
+    ];
+    for (let i = 0; i < keys.length; i++) {
+      try {
+        const raw = localStorage.getItem(keys[i]);
+        if (!raw) continue;
+        if (raw === '1' || raw === 'true') return true;
+        const parsed = JSON.parse(raw);
+        if (parsed && (parsed.email || parsed.memberId || parsed.id || parsed.token || parsed.loggedIn)) {
+          return true;
+        }
+      } catch (e) {}
+    }
+    return false;
+  }
+
+  if (isStandalone && hasSavedSession()) {
+    document.body.classList.add('is-logged-in');
+  }
+
   function openAppSection(id) {
     const target = document.getElementById(id);
     if (!target) return;
@@ -468,7 +500,6 @@
     }
   }
 
-  /* Azonnali visszajelzés újratöltéskor, amíg a OneSignal SDK be nem tölt */
   if (pushBtn && ('Notification' in window) && Notification.permission === 'granted' && readCachedPushState()) {
     setPushBtnState(true);
   }
@@ -526,9 +557,7 @@
       pushBtn.addEventListener('click', async () => {
         try {
           const state = await syncPushState();
-          if (state.active) {
-            return;
-          }
+          if (state.active) return;
           if (!state.hasPerm) {
             await OneSignal.Notifications.requestPermission();
           }

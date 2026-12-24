@@ -209,8 +209,28 @@
       z-index: 1;
       box-shadow: 0 0 0 6px rgba(255, 59, 92, 0.55), 0 16px 50px rgba(0, 0, 0, 0.75);
       transform: rotate(-3deg);
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.2s ease;
     }
     .logo-wrap img { width: 100%; height: 100%; object-fit: cover; filter: contrast(1.18) saturate(1.25); }
+    .logo-wrap:hover,
+    .logo-wrap.is-glitching {
+      animation: logoGlitch 0.36s steps(2, end) infinite;
+      box-shadow:
+        -6px 0 0 rgba(255, 59, 92, 0.85),
+        6px 0 0 rgba(140, 247, 255, 0.85),
+        0 0 28px rgba(184, 255, 59, 0.45);
+    }
+    .logo-wrap.is-glitching {
+      animation-iteration-count: 1;
+    }
+    @keyframes logoGlitch {
+      0%   { transform: rotate(-3deg) translate(0, 0); clip-path: inset(0 0 0 0); }
+      25%  { transform: rotate(-5deg) translate(-4px, 2px); clip-path: inset(12% 0 42% 0); }
+      50%  { transform: rotate(-1deg) translate(4px, -2px); clip-path: inset(58% 0 8% 0); }
+      75%  { transform: rotate(-4deg) translate(-2px, -1px); clip-path: inset(26% 0 24% 0); }
+      100% { transform: rotate(-3deg) translate(0, 0); clip-path: inset(0 0 0 0); }
+    }
     .hero h1 {
       font-family: 'Playfair Display', serif;
       font-size: clamp(2.1rem, 6.2vw, 4.2rem);
@@ -221,6 +241,22 @@
       position: relative;
       z-index: 1;
       text-shadow: 3px 3px 0 var(--szurreal), -3px -2px 0 rgba(140, 247, 255, 0.45);
+    }
+    .hero h1:hover {
+      animation: titleGlitch 0.42s steps(2, end) infinite;
+    }
+    @keyframes titleGlitch {
+      0%   { text-shadow: 3px 3px 0 var(--szurreal), -3px -2px 0 rgba(140, 247, 255, 0.45); transform: translate(0, 0); }
+      33%  { text-shadow: -5px 1px 0 var(--szurreal), 5px -2px 0 var(--accent); transform: translate(2px, -1px); }
+      66%  { text-shadow: 4px -3px 0 var(--ibolyas), -4px 2px 0 var(--vilagos); transform: translate(-2px, 1px); }
+      100% { text-shadow: 3px 3px 0 var(--szurreal), -3px -2px 0 rgba(140, 247, 255, 0.45); transform: translate(0, 0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .logo-wrap:hover,
+      .logo-wrap.is-glitching,
+      .hero h1:hover {
+        animation: none;
+      }
     }
     .hero .tagline {
       font-size: clamp(0.92rem, 2.5vw, 1.18rem);
@@ -580,6 +616,26 @@
       });
     }
   }
+
+  // Kattintásra / koppintásra futó glitch-villanás a Kék Ló logón
+  (function () {
+    const logoWrap = document.querySelector('.logo-wrap');
+    if (!logoWrap) return;
+    let timer = null;
+
+    function triggerLogoGlitch() {
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      logoWrap.classList.remove('is-glitching');
+      void logoWrap.offsetWidth;
+      logoWrap.classList.add('is-glitching');
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        logoWrap.classList.remove('is-glitching');
+      }, 420);
+    }
+
+    logoWrap.addEventListener('click', triggerLogoGlitch);
+  })();
 
   if (isStandalone) return;
 

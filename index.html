@@ -431,12 +431,15 @@
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script>
 (function () {
+  const STORAGE_KEY = 'keklo_push_enabled_v1';
+
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('./service-worker.js').catch(() => {});
   }
 
   let deferredPrompt = null;
   const downloadBtn = document.getElementById('download-app-btn');
+  const pushBtn = document.getElementById('push-btn');
   const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
   const isStandalone =
     (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
@@ -445,6 +448,29 @@
   if (isStandalone) {
     document.documentElement.classList.add('is-standalone');
     document.body.classList.add('is-standalone');
+  }
+
+  function setPushBtnState(enabled) {
+    if (!pushBtn) return;
+    pushBtn.textContent = enabled ? '✓ Értesítések bekapcsolva' : '🔔 Értesítések';
+    pushBtn.setAttribute('aria-pressed', enabled ? 'true' : 'false');
+    try {
+      if (enabled) localStorage.setItem(STORAGE_KEY, '1');
+      else localStorage.removeItem(STORAGE_KEY);
+    } catch (e) {}
+  }
+
+  function readCachedPushState() {
+    try {
+      return localStorage.getItem(STORAGE_KEY) === '1';
+    } catch (e) {
+      return false;
+    }
+  }
+
+  /* Azonnali visszajelzés újratöltéskor, amíg a OneSignal SDK be nem tölt */
+  if (pushBtn && ('Notification' in window) && Notification.permission === 'granted' && readCachedPushState()) {
+    setPushBtnState(true);
   }
 
   window.addEventListener('beforeinstallprompt', (e) => {
@@ -479,19 +505,46 @@
       appId: 'c35729f0-3b5c-49d1-ba82-a65cadbe31b0'
     });
 
-    const pushBtn = document.getElementById('push-btn');
+    async function syncPushState() {
+      const hasPerm = Boolean(OneSignal.Notifications && OneSignal.Notifications.permission);
+      const sub = OneSignal.User && OneSignal.User.PushSubscription;
+      const optedIn = Boolean(sub && sub.optedIn);
+      const active = hasPerm && optedIn;
+      setPushBtnState(active);
+      return { hasPerm, sub, active };
+    }
+
+    const initial = await syncPushState();
+
+    if (OneSignal.User && OneSignal.User.PushSubscription && OneSignal.User.PushSubscription.addEventListener) {
+      OneSignal.User.PushSubscription.addEventListener('change', () => {
+        syncPushState();
+      });
+    }
+
     if (pushBtn) {
-      if (OneSignal.Notifications && OneSignal.Notifications.permission) {
-        pushBtn.textContent = '✓ Értesítések bekapcsolva';
-      }
       pushBtn.addEventListener('click', async () => {
         try {
-          await OneSignal.Notifications.requestPermission();
-          if (OneSignal.Notifications && OneSignal.Notifications.permission) {
-            pushBtn.textContent = '✓ Értesítések bekapcsolva';
+          const state = await syncPushState();
+          if (state.active) {
+            return;
           }
+          if (!state.hasPerm) {
+            await OneSignal.Notifications.requestPermission();
+          }
+          if (OneSignal.User && OneSignal.User.PushSubscription && typeof OneSignal.User.PushSubscription.optIn === 'function') {
+            await OneSignal.User.PushSubscription.optIn();
+          }
+          await syncPushState();
         } catch (err) {}
       });
+    }
+
+    if (initial.hasPerm && !initial.optedIn && OneSignal.User && OneSignal.User.PushSubscription && typeof OneSignal.User.PushSubscription.optIn === 'function') {
+      try {
+        await OneSignal.User.PushSubscription.optIn();
+        await syncPushState();
+      } catch (e) {}
     }
   });
 })();

@@ -2,7 +2,7 @@
   "name": "Kék Ló Zeneterápiás Egyesület",
   "short_name": "BlueHorse",
   "description": "Kék Ló Zeneterápiás Egyesület – programok, közösség és tagi belépés.",
-  "start_url": "./index.html",
+  "start_url": "./programok.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#1a3d5c",

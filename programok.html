@@ -469,13 +469,21 @@
       position: absolute;
       bottom: 4px;
     }
+    .cal-day.reg {
+      border-color: var(--ok);
+      box-shadow: 0 0 0 1px rgba(76, 212, 136, 0.35);
+    }
+    .cal-day.reg.sel {
+      border-color: var(--ok);
+      box-shadow: 0 0 0 2px rgba(76, 212, 136, 0.55);
+    }
     .cal-day.sel {
       background: var(--accent);
       color: #081826;
       border-color: var(--accent);
       font-weight: 700;
     }
-    .cal-day.sel::after { background: #081826; }
+    .cal-day.sel::after { background: var(--accent); }
     .cal-hint {
       margin-top: 12px;
       font-size: 0.78rem;
@@ -846,7 +854,7 @@
             <button id="cal-next" type="button" aria-label="Következő hónap">›</button>
           </div>
           <div class="cal-grid" id="cal-grid"></div>
-          <div class="cal-hint">A kiemelt, pöttyös napokon van meghirdetett program. Kattints egy napra az aznapi eseményekhez.</div>
+          <div class="cal-hint">A kiemelt, pöttyös napokon van meghirdetett program. A zöld keret jelzi, ha már regisztráltál aznapi eseményre.</div>
         </aside>
       </div>
       <div class="event-feed" id="event-feed"></div>
@@ -1137,8 +1145,10 @@
     const offset = (new Date(y, m, 1).getDay() + 6) % 7;
     const daysInMonth = new Date(y, m + 1, 0).getDate();
     const byDate = {};
+    const regByDate = {};
     activeEvs.forEach(ev => {
       byDate[ev.date] = (byDate[ev.date] || 0) + 1;
+      if (ev.registered) regByDate[ev.date] = true;
     });
 
     let cells = ['H','K','Sz','Cs','P','Sz','V']
@@ -1146,7 +1156,11 @@
     for (let i = 0; i < offset; i++) cells += '<span></span>';
     for (let d = 1; d <= daysInMonth; d++) {
       const key = y + '-' + String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
-      cells += '<button type="button" class="cal-day' + (byDate[key] ? ' has' : '') + (key === selectedDay ? ' sel' : '') + '" data-d="' + key + '">' + d + '</button>';
+      cells += '<button type="button" class="cal-day'
+        + (byDate[key] ? ' has' : '')
+        + (regByDate[key] ? ' reg' : '')
+        + (key === selectedDay ? ' sel' : '')
+        + '" data-d="' + key + '">' + d + '</button>';
     }
     $('#cal-grid').innerHTML = cells;
     document.querySelectorAll('#cal-grid .cal-day').forEach(btn => {

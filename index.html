@@ -210,26 +210,26 @@
       box-shadow: 0 0 0 6px rgba(255, 59, 92, 0.55), 0 16px 50px rgba(0, 0, 0, 0.75);
       transform: rotate(-3deg);
       cursor: pointer;
-      transition: transform 0.18s ease, box-shadow 0.2s ease;
+      transition: transform 0.35s ease, box-shadow 0.45s ease;
     }
     .logo-wrap img { width: 100%; height: 100%; object-fit: cover; filter: contrast(1.18) saturate(1.25); }
     .logo-wrap:hover,
     .logo-wrap.is-glitching {
-      animation: logoGlitch 0.36s steps(2, end) infinite;
+      animation: logoGlitch 1.15s steps(4, end) infinite;
       box-shadow:
-        -6px 0 0 rgba(255, 59, 92, 0.85),
-        6px 0 0 rgba(140, 247, 255, 0.85),
-        0 0 28px rgba(184, 255, 59, 0.45);
+        -4px 0 0 rgba(255, 59, 92, 0.72),
+        4px 0 0 rgba(140, 247, 255, 0.72),
+        0 0 24px rgba(184, 255, 59, 0.35);
     }
     .logo-wrap.is-glitching {
       animation-iteration-count: 1;
     }
     @keyframes logoGlitch {
-      0%   { transform: rotate(-3deg) translate(0, 0); clip-path: inset(0 0 0 0); }
-      25%  { transform: rotate(-5deg) translate(-4px, 2px); clip-path: inset(12% 0 42% 0); }
-      50%  { transform: rotate(-1deg) translate(4px, -2px); clip-path: inset(58% 0 8% 0); }
-      75%  { transform: rotate(-4deg) translate(-2px, -1px); clip-path: inset(26% 0 24% 0); }
-      100% { transform: rotate(-3deg) translate(0, 0); clip-path: inset(0 0 0 0); }
+      0%, 58% { transform: rotate(-3deg) translate(0, 0); clip-path: inset(0 0 0 0); }
+      66%      { transform: rotate(-3.8deg) translate(-2px, 1px); clip-path: inset(18% 0 46% 0); }
+      74%      { transform: rotate(-2.2deg) translate(2px, -1px); clip-path: inset(56% 0 16% 0); }
+      84%      { transform: rotate(-3.4deg) translate(-1px, -1px); clip-path: inset(30% 0 32% 0); }
+      100%     { transform: rotate(-3deg) translate(0, 0); clip-path: inset(0 0 0 0); }
     }
     .hero h1 {
       font-family: 'Playfair Display', serif;
@@ -242,23 +242,39 @@
       z-index: 1;
       text-shadow: 3px 3px 0 var(--szurreal), -3px -2px 0 rgba(140, 247, 255, 0.45);
     }
-    .hero h1:hover {
-      animation: titleGlitch 0.52s steps(1, end) infinite;
+    .hero h1 .glitch-char {
+      display: inline-block;
+      will-change: transform, text-shadow;
     }
-    @keyframes titleGlitch {
-      0%    { transform: translate(0, 0) skewX(0deg); text-shadow: 3px 3px 0 var(--szurreal), -3px -2px 0 rgba(140, 247, 255, 0.45); }
-      14%   { transform: translate(-5px, 3px) skewX(-4deg); text-shadow: 5px -2px 0 var(--accent), -4px 3px 0 var(--ibolyas); }
-      28%   { transform: translate(4px, -4px) skewX(3deg); text-shadow: -6px 2px 0 var(--szurreal), 4px -3px 0 var(--vilagos); }
-      42%   { transform: translate(-2px, -3px) skewX(0deg); text-shadow: 2px 4px 0 var(--vilagos), -3px -2px 0 var(--szurreal); }
-      57%   { transform: translate(6px, 2px) skewX(-5deg); text-shadow: -4px -3px 0 var(--accent), 5px 2px 0 var(--ibolyas); }
-      71%   { transform: translate(-6px, -2px) skewX(4deg); text-shadow: 4px 3px 0 var(--szurreal), -5px -1px 0 var(--vilagos); }
-      85%   { transform: translate(2px, 4px) skewX(-2deg); text-shadow: -2px -4px 0 var(--ibolyas), 3px 2px 0 var(--accent); }
-      100%  { transform: translate(0, 0) skewX(0deg); text-shadow: 3px 3px 0 var(--szurreal), -3px -2px 0 rgba(140, 247, 255, 0.45); }
+    .hero h1 .glitch-char.is-glitching {
+      animation: charGlitch 1.45s steps(3, end) infinite;
+    }
+    @keyframes charGlitch {
+      0%, 55% {
+        transform: translate(0, 0) skewX(0deg);
+        text-shadow: 3px 3px 0 var(--szurreal), -3px -2px 0 rgba(140, 247, 255, 0.45);
+      }
+      64% {
+        transform: translate(-2px, 1px) skewX(-2deg);
+        text-shadow: 3px -1px 0 var(--accent), -2px 2px 0 var(--ibolyas);
+      }
+      76% {
+        transform: translate(2px, -2px) skewX(2deg);
+        text-shadow: -3px 1px 0 var(--szurreal), 2px -2px 0 var(--vilagos);
+      }
+      88% {
+        transform: translate(-1px, -1px) skewX(-1deg);
+        text-shadow: 2px 2px 0 var(--vilagos), -2px -1px 0 var(--szurreal);
+      }
+      100% {
+        transform: translate(0, 0) skewX(0deg);
+        text-shadow: 3px 3px 0 var(--szurreal), -3px -2px 0 rgba(140, 247, 255, 0.45);
+      }
     }
     @media (prefers-reduced-motion: reduce) {
       .logo-wrap:hover,
       .logo-wrap.is-glitching,
-      .hero h1:hover {
+      .hero h1 .glitch-char.is-glitching {
         animation: none;
       }
     }
@@ -621,7 +637,7 @@
     }
   }
 
-  // Kattintásra / koppintásra futó glitch-villanás a Kék Ló logón
+  // Kattintásra / koppintásra futó, lassan induló glitch-villanás a Kék Ló logón
   (function () {
     const logoWrap = document.querySelector('.logo-wrap');
     if (!logoWrap) return;
@@ -635,10 +651,68 @@
       clearTimeout(timer);
       timer = setTimeout(() => {
         logoWrap.classList.remove('is-glitching');
-      }, 420);
+      }, 950);
     }
 
     logoWrap.addEventListener('click', triggerLogoGlitch);
+  })();
+
+  // Véletlenszerűen kiválasztott, ritkán rángó betűk a főcímen (a <br> és a szóközök maradnak)
+  (function () {
+    const h1 = document.querySelector('.hero h1');
+    if (!h1) return;
+
+    const reducedMotion = () =>
+      window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    Array.from(h1.childNodes).forEach(node => {
+      if (node.nodeType !== Node.TEXT_NODE) return;
+      const frag = document.createDocumentFragment();
+      for (const ch of node.textContent) {
+        if (ch === ' ') {
+          frag.appendChild(document.createTextNode(' '));
+        } else {
+          const span = document.createElement('span');
+          span.className = 'glitch-char';
+          span.textContent = ch;
+          frag.appendChild(span);
+        }
+      }
+      node.replaceWith(frag);
+    });
+
+    const chars = Array.from(h1.querySelectorAll('.glitch-char'));
+    let reshuffleTimer = null;
+
+    function pickRandomChars() {
+      chars.forEach(el => {
+        el.classList.remove('is-glitching');
+        el.style.animationDelay = '';
+      });
+      if (reducedMotion() || !chars.length) return;
+
+      const ratio = 0.18 + Math.random() * 0.17;
+      chars.forEach(el => {
+        if (Math.random() < ratio) {
+          el.style.animationDelay = (-Math.random() * 1.1).toFixed(2) + 's';
+          el.classList.add('is-glitching');
+        }
+      });
+    }
+
+    h1.addEventListener('mouseenter', () => {
+      pickRandomChars();
+      clearInterval(reshuffleTimer);
+      reshuffleTimer = setInterval(pickRandomChars, 1700);
+    });
+
+    h1.addEventListener('mouseleave', () => {
+      clearInterval(reshuffleTimer);
+      chars.forEach(el => {
+        el.classList.remove('is-glitching');
+        el.style.animationDelay = '';
+      });
+    });
   })();
 
   if (isStandalone) return;

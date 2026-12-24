@@ -243,13 +243,17 @@
       text-shadow: 3px 3px 0 var(--szurreal), -3px -2px 0 rgba(140, 247, 255, 0.45);
     }
     .hero h1:hover {
-      animation: titleGlitch 0.42s steps(2, end) infinite;
+      animation: titleGlitch 0.52s steps(1, end) infinite;
     }
     @keyframes titleGlitch {
-      0%   { text-shadow: 3px 3px 0 var(--szurreal), -3px -2px 0 rgba(140, 247, 255, 0.45); transform: translate(0, 0); }
-      33%  { text-shadow: -5px 1px 0 var(--szurreal), 5px -2px 0 var(--accent); transform: translate(2px, -1px); }
-      66%  { text-shadow: 4px -3px 0 var(--ibolyas), -4px 2px 0 var(--vilagos); transform: translate(-2px, 1px); }
-      100% { text-shadow: 3px 3px 0 var(--szurreal), -3px -2px 0 rgba(140, 247, 255, 0.45); transform: translate(0, 0); }
+      0%    { transform: translate(0, 0) skewX(0deg); text-shadow: 3px 3px 0 var(--szurreal), -3px -2px 0 rgba(140, 247, 255, 0.45); }
+      14%   { transform: translate(-5px, 3px) skewX(-4deg); text-shadow: 5px -2px 0 var(--accent), -4px 3px 0 var(--ibolyas); }
+      28%   { transform: translate(4px, -4px) skewX(3deg); text-shadow: -6px 2px 0 var(--szurreal), 4px -3px 0 var(--vilagos); }
+      42%   { transform: translate(-2px, -3px) skewX(0deg); text-shadow: 2px 4px 0 var(--vilagos), -3px -2px 0 var(--szurreal); }
+      57%   { transform: translate(6px, 2px) skewX(-5deg); text-shadow: -4px -3px 0 var(--accent), 5px 2px 0 var(--ibolyas); }
+      71%   { transform: translate(-6px, -2px) skewX(4deg); text-shadow: 4px 3px 0 var(--szurreal), -5px -1px 0 var(--vilagos); }
+      85%   { transform: translate(2px, 4px) skewX(-2deg); text-shadow: -2px -4px 0 var(--ibolyas), 3px 2px 0 var(--accent); }
+      100%  { transform: translate(0, 0) skewX(0deg); text-shadow: 3px 3px 0 var(--szurreal), -3px -2px 0 rgba(140, 247, 255, 0.45); }
     }
     @media (prefers-reduced-motion: reduce) {
       .logo-wrap:hover,

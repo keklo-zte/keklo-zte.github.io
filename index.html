@@ -39,6 +39,13 @@
     html { scroll-behavior: smooth; }
     body { font-family: 'Inter', sans-serif; background: var(--feher); color: var(--sotet); font-weight: 300; }
 
+    /* Csak az applikációban (standalone) látható gomb */
+    .app-only-btn { display: none !important; }
+    @media (display-mode: standalone) {
+      .app-only-btn { display: inline-block !important; }
+    }
+    html.is-standalone .app-only-btn { display: inline-block !important; }
+
     /* Telepített app (standalone) módban rejtett elemek */
     @media (display-mode: standalone) {
       #download-app-btn,
@@ -211,6 +218,7 @@
     <a href="programok.html" id="programok-btn" class="btn-outline">🎪 Programok</a>
     <a href="https://4fund.com/hu/99gv34" target="_blank" rel="noopener noreferrer" class="btn-outline web-only-btn">🦄 Adományozok</a>
     <button type="button" id="download-app-btn" class="btn-outline">📲 Applikáció letöltése</button>
+    <button type="button" id="push-btn" class="btn-outline app-only-btn">🔔 Értesítések</button>
     <a href="#dokumentumok" class="btn-outline" data-app-section="dokumentumok">📄 Dokumentumok</a>
     <a href="#rolunk" class="btn-outline" data-app-section="rolunk">Rólunk</a>
     <a href="#adatkezeles" class="btn-outline" data-app-section="adatkezeles">🔒 GDPR</a>
@@ -470,6 +478,21 @@
     await OneSignal.init({
       appId: 'c35729f0-3b5c-49d1-ba82-a65cadbe31b0'
     });
+
+    const pushBtn = document.getElementById('push-btn');
+    if (pushBtn) {
+      if (OneSignal.Notifications && OneSignal.Notifications.permission) {
+        pushBtn.textContent = '✓ Értesítések bekapcsolva';
+      }
+      pushBtn.addEventListener('click', async () => {
+        try {
+          await OneSignal.Notifications.requestPermission();
+          if (OneSignal.Notifications && OneSignal.Notifications.permission) {
+            pushBtn.textContent = '✓ Értesítések bekapcsolva';
+          }
+        } catch (err) {}
+      });
+    }
   });
 })();
 </script>

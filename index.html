@@ -43,13 +43,15 @@
     @media (display-mode: standalone) {
       #download-app-btn,
       #visit-counter,
-      footer {
+      footer,
+      .web-only-btn {
         display: none !important;
       }
     }
     html.is-standalone #download-app-btn,
     html.is-standalone #visit-counter,
-    html.is-standalone footer {
+    html.is-standalone footer,
+    html.is-standalone .web-only-btn {
       display: none !important;
     }
 
@@ -65,7 +67,7 @@
     }
     html.is-standalone section,
     html.is-standalone .join-section {
-      display: none;
+      display: none !important;
       margin-top: 20px;
       margin-bottom: 20px;
       padding-top: 28px !important;
@@ -205,9 +207,9 @@
   <h1>Kék Ló<br>Zeneterápiás Egyesület</h1>
   <p class="tagline">Szürrealista házi művház. Szervezett programok, szervezetlen nyitvatartás.</p>
   <div class="hero-btns">
-    <a href="#tagfelvetel" class="btn-primary" data-app-section="tagfelvetel">🐴 Csatlakozz hozzánk</a>
+    <a href="#tagfelvetel" class="btn-primary" data-app-section="tagfelvetel">🐴 Tagság</a>
     <a href="programok.html" id="programok-btn" class="btn-outline">🎪 Programok</a>
-    <a href="https://4fund.com/hu/99gv34" target="_blank" rel="noopener noreferrer" class="btn-outline">🦄 Adományozok</a>
+    <a href="https://4fund.com/hu/99gv34" target="_blank" rel="noopener noreferrer" class="btn-outline web-only-btn">🦄 Adományozok</a>
     <button type="button" id="download-app-btn" class="btn-outline">📲 Applikáció letöltése</button>
     <a href="#dokumentumok" class="btn-outline" data-app-section="dokumentumok">📄 Dokumentumok</a>
     <a href="#rolunk" class="btn-outline" data-app-section="rolunk">Rólunk</a>
@@ -356,7 +358,6 @@
     document.body.classList.add('is-standalone');
   }
 
-  /* Standalone módban a gombok lenyitják/becsukják a saját szekciójukat a hero alatt */
   function openAppSection(id) {
     const target = document.getElementById(id);
     if (!target) return;
@@ -382,7 +383,6 @@
       });
     });
 
-    /* Dokumentumok listán belül az Adatkezelési Tájékoztató is app-szekcióként nyíljon */
     const docPrivacyLink = document.querySelector('#dokumentumok a[href="#adatkezeles"]');
     if (docPrivacyLink) {
       docPrivacyLink.addEventListener('click', (e) => {
